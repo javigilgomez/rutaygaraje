@@ -1,5 +1,6 @@
 ---
 import { canonicalUrl, site } from '../config/site';
+import GoogleAnalytics from './GoogleAnalytics.astro';
 
 interface Props {
   title: string;
@@ -54,3 +55,4 @@ const ogImage = image.startsWith('http') ? image : `${site.url}${image}`;
 {modified && <meta property="article:modified_time" content={modified} />}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<GoogleAnalytics />
