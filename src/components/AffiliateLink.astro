@@ -1,14 +1,15 @@
 ---
-import { amazonRel, amazonSearchUrl, amazonTarget } from '../config/site';
+import { amazonProductUrl, amazonRel, amazonSearchUrl, amazonTarget } from '../config/site';
 
 interface Props {
-  query: string;
+  asin?: string;
+  query?: string;
   label?: string;
   class?: string;
 }
 
-const { query, label = 'Ver precio actual en Amazon.es', class: className = 'btn' } = Astro.props;
-const href = amazonSearchUrl(query);
+const { asin, query, label = 'Ver precio actual en Amazon.es', class: className = 'btn' } = Astro.props;
+const href = asin ? amazonProductUrl(asin) : amazonSearchUrl(query ?? 'accesorios coche');
 ---
 
 <a class={className} href={href} rel={amazonRel} target={amazonTarget}>
