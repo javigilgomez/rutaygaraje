@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ruta y Garaje">
+  <rect width="64" height="64" fill="#F5F3EE"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#181A1B" stroke-width="3"/>
+  <path d="M10 42 L22 22 L32 36 L42 18 L54 42" fill="none" stroke="#1B4332" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="10" y="46" width="44" height="4" fill="#C1121F"/>
+</svg>

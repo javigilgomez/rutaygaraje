@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/coche-electrico/', label: 'Coche eléctrico' },
+];
+---
+
+<BaseLayout
+  title="Coche eléctrico: cargadores portátiles, Tipo 2 y adaptadores"
+  description="Carga en casa y en ruta: Schuko de emergencia, cable Tipo 2, potencias 2,3 a 7,4 kW y cuándo no hace falta comprar un cargador portátil."
+  pathname="/coche-electrico/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Cuaderno 03 · Carga real</p>
+  <h1>Coche eléctrico</h1>
+  <p class="lede">
+    El cargador portátil no sustituye a una instalación bien hecha. Sirve para el pueblo, el
+    parking del trabajo sin wallbox y el día que el punto público está ocupado. Si cargas todas
+    las noches en Schuko a 10 A, el problema no es el cable: es el enchufe.
+  </p>
+
+  <article class="sheet">
+    <p class="sheet-code">Guía pilar</p>
+    <h2>
+      <a href="/coche-electrico/cargadores-portatiles-coche-electrico-schuko-tipo-2/">
+        Cargadores portátiles Schuko y Tipo 2
+      </a>
+    </h2>
+    <p>
+      Modos de carga, intensidades, sección del cable y la diferencia entre un ICCB de viaje y
+      un apaño que calienta la base del garaje.
+    </p>
+  </article>
+
+  <h2>Potencias que vas a ver en la ficha</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Toma</th>
+          <th class="mono">Tensión / intensidad</th>
+          <th class="mono">Potencia aprox.</th>
+          <th>Uso razonable</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Schuko</td>
+          <td class="mono">230 V · 8–10 A</td>
+          <td class="mono">1,8–2,3 kW</td>
+          <td>Emergencia o recarga lenta nocturna puntual.</td>
+        </tr>
+        <tr>
+          <td>Tipo 2 monofásico</td>
+          <td class="mono">230 V · 16 A</td>
+          <td class="mono">3,7 kW</td>
+          <td>Wallbox doméstico habitual en vivienda.</td>
+        </tr>
+        <tr>
+          <td>Tipo 2 monofásico</td>
+          <td class="mono">230 V · 32 A</td>
+          <td class="mono">7,4 kW</td>
+          <td>Si la instalación y el coche lo admiten.</td>
+        </tr>
+        <tr>
+          <td>Tipo 2 trifásico</td>
+          <td class="mono">400 V · 16 A</td>
+          <td class="mono">11 kW</td>
+          <td>Comunidad o nave; el portátil rara vez llega aquí.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Adaptadores que prometen «carga rápida» desde un Schuko de 10 A.</li>
+      <li>Cables Tipo 2 sin indicar amperaje máximo grabado.</li>
+      <li>Alargadores domésticos enrollados: se calientan y no están pensados para horas de carga.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <div class="cta-row">
+    <AffiliateLink query="cargador portatil coche electrico tipo 2" />
+  </div>
+</BaseLayout>

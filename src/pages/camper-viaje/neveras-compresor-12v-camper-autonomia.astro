@@ -1,0 +1,156 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import MistakesBlock from '../../components/MistakesBlock.astro';
+
+const pathname = '/camper-viaje/neveras-compresor-12v-camper-autonomia/';
+const title = 'Neveras de compresor 12V para camper y autonomía';
+const description =
+  'Cómo dimensionar una nevera de compresor 12V: consumo en Ah, batería auxiliar, diferencia con Peltier y autonomía en una L2H2 sin placa solar.';
+const faq = [
+  {
+    q: '¿Vale una nevera Peltier para camper?',
+    a: 'Para un picnic, a veces. Para dormir fuera en agosto, no. La Peltier apenas baja respecto a la temperatura ambiente y bebe amperios. El compresor enfría de verdad.',
+  },
+  {
+    q: '¿Puedo enchufarla a la batería de arranque?',
+    a: 'Un rato, con el motor en marcha y un corte por baja tensión. Como sistema de noche, no: te quedas sin arranque a la mañana.',
+  },
+  {
+    q: '¿Cuántos litros necesito?',
+    a: 'Pareja en fin de semana: 30–40 L suele bastar. Familia o semana completa: 40–50 L. Más litros son más consumo y más hueco en la L2H2.',
+  },
+  {
+    q: '¿Hace falta placa solar?',
+    a: 'No para una escapada corta si la batería auxiliar está dimensionada. La placa alarga la estancia; no sustituye el cálculo de Ah.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  kicker="Guía pilar · Camper y viaje"
+  published="2026-12-14"
+  modified="2026-12-30"
+  crumbs={[
+    { href: '/', label: 'Portada' },
+    { href: '/camper-viaje/', label: 'Camper y viaje' },
+    { href: pathname, label: 'Neveras 12V de compresor' },
+  ]}
+  faq={faq}
+>
+  <p class="lede">
+    La nevera es el electrodoméstico que más horas trabaja en una furgo. Si eliges mal, o se
+    calienta la comida o se come la batería. En una L2H2 sin placa solar la cuenta se hace con
+    lápiz: litros, temperatura exterior y amperios-hora disponibles.
+  </p>
+
+  <h2>Consumo orientativo a 12V</h2>
+  <p class="range-note">
+    Rangos de taller según tamaño y calor, no una medición de laboratorio de cada modelo. El
+    fabricante serio publica consumo medio; úsalo.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nevera compresor</th>
+          <th class="mono">Consumo medio aprox.</th>
+          <th class="mono">Ah / 24 h</th>
+          <th>Uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>25–30 L</td>
+          <td class="mono">0,7–1,2 A</td>
+          <td class="mono">17–29 Ah</td>
+          <td>Coche / pareja corta</td>
+        </tr>
+        <tr>
+          <td>35–40 L</td>
+          <td class="mono">0,9–1,5 A</td>
+          <td class="mono">22–36 Ah</td>
+          <td>Fin de semana camper</td>
+        </tr>
+        <tr>
+          <td>45–50 L</td>
+          <td class="mono">1,1–1,8 A</td>
+          <td class="mono">26–43 Ah</td>
+          <td>Más comida, más batería</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 240" role="img" aria-labelledby="fridge-title">
+      <title id="fridge-title">Cadena 12V de la nevera</title>
+      <rect width="680" height="240" fill="#F5F3EE"></rect>
+      <rect x="30" y="70" width="150" height="80" fill="none" stroke="#181A1B" stroke-width="3"></rect>
+      <text x="48" y="115" font-family="IBM Plex Mono, monospace" font-size="13">BATERÍA AUX</text>
+      <path d="M180 110 H240" stroke="#1B4332" stroke-width="4"></path>
+      <rect x="240" y="70" width="140" height="80" fill="none" stroke="#1B4332" stroke-width="3"></rect>
+      <text x="258" y="115" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1B4332">FUSIBLE</text>
+      <path d="M380 110 H440" stroke="#1B4332" stroke-width="4"></path>
+      <rect x="440" y="60" width="180" height="100" fill="none" stroke="#181A1B" stroke-width="3"></rect>
+      <text x="468" y="115" font-family="IBM Plex Mono, monospace" font-size="13">NEVERA 12V</text>
+      <text x="30" y="200" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B4332">La batería de arranque queda fuera de esta cadena salvo emergencia.</text>
+    </svg>
+    <figcaption>Diagrama propio: auxiliar → protección → nevera. Sin este esquema, el domingo no arrancas.</figcaption>
+  </figure>
+
+  <h2>La cuenta de una L2H2 sin placa</h2>
+  <section class="workshop">
+    <p class="block-label">Ejemplo de cuaderno</p>
+    <p>
+      Nevera 40 L, consumo medio <span class="chip">1,2 A</span> → unos{' '}
+      <span class="chip">29 Ah/día</span>. Dos noches: ~58 Ah. Una auxiliar de{' '}
+      <span class="chip">100 Ah</span> de litio útil te deja margen; una AGM de 100 Ah no deberías
+      bajarla a la mitad si quieres que dure. Suma luces y carga de móvil. Si el número no sale,
+      o reduces noches o reduces litros. No lo arregla un mechero.
+    </p>
+  </section>
+
+  <h2>Qué mirar al comprar</h2>
+  <ul>
+    <li>Compresor, no Peltier. Que declare <span class="chip">12V/24V</span>.</li>
+    <li>Corte por baja tensión configurable: protege la batería.</li>
+    <li>Consumo medio publicado, no solo «eco».</li>
+    <li>Medidas exteriores: en una L2H2 el pasillo manda.</li>
+    <li>Tapa reversible y drenaje: detalles de uso diario.</li>
+  </ul>
+
+  <h2>Cuándo no necesitas una nevera de compresor</h2>
+  <p>
+    Si sales el sábado y vuelves el domingo, comes fuera y solo quieres agua fresca, una nevera
+    pasiva buena con hielo puede bastar. No montes un sistema 12V para un táper.
+  </p>
+
+  <p class="range-note">
+    Rango orientativo: compresores compactos de coche en franja media; 40–50 L de marca conocida,
+    más altos. El precio actual está en Amazon.es, no aquí.
+  </p>
+  <div class="cta-row">
+    <AffiliateLink query="nevera compresor 12v 40 litros camper" />
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Peltier vendidas como nevera de viaje «12V camper».</li>
+      <li>Neveras sin protección de batería.</li>
+      <li>Estaciones de energía sin salida 12V estable si solo quieres alimentar la nevera.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <MistakesBlock>
+    <ul>
+      <li>Meter la nevera caliente y llena a tope al sol: el compresor no hace milagros.</li>
+      <li>Tirar cable fino desde la batería de arranque por el habitáculo.</li>
+      <li>Comprar 50 L porque «así sobra» y luego no poder abrir el portón.</li>
+    </ul>
+  </MistakesBlock>
+</GuideLayout>

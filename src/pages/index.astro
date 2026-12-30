@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import DgtNotice from '../components/DgtNotice.astro';
+import { clusters, site, tools } from '../config/site';
+import { breadcrumbLd } from '../lib/schema';
+
+const crumbs = [{ href: '/', label: 'Portada' }];
+---
+
+<BaseLayout
+  title={site.name}
+  description={site.description}
+  pathname="/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <section class="cover">
+    <div>
+      <p class="kicker">Portada · diciembre 2026</p>
+      <h1>El coche duerme en la calle. La normativa, no.</h1>
+      <p class="lede">
+        Esto no es un catálogo con estrellitas. Es un cuaderno de mecánica y una revista de ruta
+        para quien mantiene el coche en el garaje de casa, cruza media España un viernes y no
+        quiere pagar dos veces el mismo error.
+      </p>
+      <p>
+        Desde el <span class="chip">1 ene 2026</span> la baliza <span class="chip">V16 conectada</span>{' '}
+        es el único medio legal para preseñalizar un vehículo inmovilizado. El diésel de quince
+        años sigue pidiendo batería cuando hiela. La furgoneta <span class="chip">L2H2</span> sin
+        placa solar no se convierte en camper por ponerle una nevera de camping.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">Leer la guía V16</a>
+        <a class="btn btn-ghost" href="/herramientas/selector-arrancador/">Calcular arrancador</a>
+      </div>
+    </div>
+    <aside class="cover-aside">
+      <div class="issue-box">
+        <p class="kicker" style="color:#d8f3dc;">En este número</p>
+        <p>Cinco cuadernos. Cinco guías pilar. Dos herramientas de guantera.</p>
+        <p>
+          Si no necesitas comprar nada, lo vamos a decir. Si la DGT ya no admite un trasto, también.
+        </p>
+      </div>
+      <ol class="toc">
+        {
+          clusters.map((cluster) => (
+            <li>
+              <a href={cluster.href}>
+                <span class="num">{cluster.code}</span>
+                <span>
+                  <strong>{cluster.title}</strong>
+                  <br />
+                  {cluster.kicker}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+  </section>
+
+  <DgtNotice>
+    <p>
+      Obligatorio desde el <strong>1 de enero de 2026</strong>: baliza V16 conectada a{' '}
+      <span class="chip">DGT 3.0</span>, certificada por <span class="chip">IDIADA</span> o{' '}
+      <span class="chip">LCOE</span>. Los triángulos y las V16 sin conexión ya no sirven para
+      preseñalizar. Listado oficial en dgt.es. La ITV no comprueba la baliza; la Guardia Civil sí
+      puede hacerlo en carretera. Multa orientativa por no llevarla: <span class="chip">80 €</span>.
+    </p>
+  </DgtNotice>
+
+  <h2>Los cinco cuadernos</h2>
+  <div class="cluster-grid">
+    {
+      clusters.map((cluster) => (
+        <article class="sheet">
+          <p class="sheet-code">Cuaderno {cluster.code} · {cluster.kicker}</p>
+          <h3>
+            <a href={cluster.href}>{cluster.title}</a>
+          </h3>
+          <p>{cluster.summary}</p>
+          <p>
+            <a href={cluster.guideHref}>{cluster.guideTitle}</a>
+          </p>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2>Guías pilar</h2>
+  <div class="guide-grid">
+    {
+      clusters.map((cluster) => (
+        <article class="sheet">
+          <p class="sheet-code">{cluster.title}</p>
+          <h3>
+            <a href={cluster.guideHref}>{cluster.guideTitle}</a>
+          </h3>
+          <p>Tablas, diagrama propio, casos de uso en España y bloque de descartes.</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2>Herramientas de guantera</h2>
+  <div class="tool-grid cluster-grid">
+    {
+      tools.map((tool) => (
+        <article class="sheet">
+          <p class="sheet-code">Interactiva</p>
+          <h3>
+            <a href={tool.href}>{tool.title}</a>
+          </h3>
+          <p>{tool.summary}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <h2>Manifiesto de taller</h2>
+  <div class="manifesto">
+    <p>
+      Hablamos de coches que existen: el gasolina de diario, el diésel que ya no entra en la ZBE
+      de siempre, la ranchera que hace de camper dos fines de semana al mes. Si un producto solo
+      luce en la foto del maletero vacío, no entra.
+    </p>
+    <p>
+      No inventamos precios ni notas de Amazon. Los rangos, cuando aparecen, van etiquetados como
+      orientativos. El botón dice «Ver precio actual en Amazon.es» porque el precio de esta mañana
+      no es el de esta noche.
+    </p>
+    <p>
+      La normativa se cita con fecha. Una V16 «potente» sin certificado IDIADA o LCOE no es una
+      ganga: es una multa y, peor, un aviso que no llega a DGT 3.0.
+    </p>
+    <p>
+      A veces la recomendación es no comprar. Un cargador de batería de mantenimiento basta si el
+      coche duerme en plaza y hace 20 km al día. Un arrancador de 3000 A no arregla un motor de
+      arranque gripado.
+    </p>
+  </div>
+
+  <section class="workshop">
+    <p class="block-label">Si solo vas a mirar una cosa hoy</p>
+    <p>
+      Comprueba que tu baliza aparece en el listado DGT y que en la tulipa se lee el laboratorio
+      y el número de informe. Luego mira la batería: si tiene más de cinco inviernos y el coche
+      duerme fuera, el selector de arrancador te ahorra comprar a ciegas.
+    </p>
+    <div class="cta-row">
+      <AffiliateLink query="baliza V16 conectada homologada DGT" />
+      <a class="btn btn-ghost" href="/como-analizamos/">Cómo analizamos</a>
+    </div>
+  </section>
+</BaseLayout>

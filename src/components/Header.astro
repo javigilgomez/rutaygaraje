@@ -1,0 +1,54 @@
+---
+import { clusters, site, tools } from '../config/site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="mast-top">
+      <span>{site.issueLabel}</span>
+      <span>Actualizado 30 dic 2026</span>
+      <span>rutaygaraje.es</span>
+    </div>
+    <div class="brand-row">
+      <a class="brand" href="/">
+        <span class="brand-kicker">Revista de motor y cuaderno de mecánica</span>
+        <span class="brand-name">Ruta y Garaje</span>
+        <span class="brand-tag">{site.tagline}</span>
+      </a>
+      <button class="nav-toggle no-print" type="button" aria-expanded="false" aria-controls="menu-principal">
+        Índice
+      </button>
+    </div>
+    <nav class="site-nav" id="menu-principal" aria-label="Principal">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Portada</a>
+      {
+        clusters.map((cluster) => (
+          <a href={cluster.href} aria-current={path.startsWith(cluster.href) ? 'page' : undefined}>
+            {cluster.title}
+          </a>
+        ))
+      }
+      <a href="/herramientas/" aria-current={path.startsWith('/herramientas/') ? 'page' : undefined}>
+        Herramientas
+      </a>
+      {
+        tools.map((tool) => (
+          <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>
+            {tool.title}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('#menu-principal');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>

@@ -1,0 +1,197 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import MistakesBlock from '../../components/MistakesBlock.astro';
+
+const pathname = '/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/';
+const title = 'Balizas V16 conectadas homologadas DGT';
+const description =
+  'Guía de taller: V16 conectada obligatoria desde el 1 de enero de 2026, certificación IDIADA o LCOE, DGT 3.0 y cómo no comprar una baliza que ya no vale.';
+const faq = [
+  {
+    q: '¿Siguen valiendo los triángulos en 2026?',
+    a: 'No. Desde el 1 de enero de 2026 la baliza V16 conectada es el único medio legal para preseñalizar un vehículo inmovilizado en España. Los triángulos dejaron de ser el sistema reconocido para esa función.',
+  },
+  {
+    q: '¿Vale una V16 sin conexión si la compré antes?',
+    a: 'No para preseñalizar a partir del 1 de enero de 2026. La DGT indica que solo son válidos los dispositivos conectados a la plataforma DGT 3.0 y certificados.',
+  },
+  {
+    q: '¿La ITV me suspende si no llevo la V16?',
+    a: 'La inspección técnica comprueba el estado del vehículo, no la dotación de circulación. Eso no quita que llevarla sea obligatorio en carretera y que la falta pueda sancionarse.',
+  },
+  {
+    q: '¿Dónde miro si mi modelo está homologado?',
+    a: 'En el listado de marcas y modelos certificados de dgt.es. En la tulipa debe leerse el laboratorio (IDIADA o LCOE) y el número de informe. El anuncio de la tienda no sustituye ese listado.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  kicker="Guía pilar · Seguridad DGT"
+  published="2026-12-08"
+  modified="2026-12-30"
+  dgt
+  crumbs={[
+    { href: '/', label: 'Portada' },
+    { href: '/seguridad-dgt/', label: 'Seguridad DGT' },
+    { href: pathname, label: 'Balizas V16 conectadas' },
+  ]}
+  faq={faq}
+>
+  <p slot="dgt">
+    Fecha de corte: <strong>1 de enero de 2026</strong>. Desde ese día solo es legal la V16
+    conectada a <span class="chip">DGT 3.0</span>, con luz <span class="chip">360º</span> durante
+    al menos <span class="chip">30 min</span> y certificado vigente o adquirido en plazo de{' '}
+    <span class="chip">IDIADA</span> / <span class="chip">LCOE</span>. Listado oficial actualizado
+    por la DGT (consulta de referencia de esta ficha: 16 de diciembre de 2026). Multa orientativa
+    por no llevar el dispositivo: <span class="chip">80 €</span>.
+  </p>
+
+  <p class="lede">
+    Si el coche se queda tirado en el arcén de la A-2, no te vas a bajar a montar un teatro de
+    triángulos. La norma pide otra cosa: una luz amarilla en el techo, visible de día y de noche,
+    que además avise a la plataforma de vehículo conectado. El resto es marketing.
+  </p>
+
+  <h2>Qué tiene que cumplir, sin adornos</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Requisito</th>
+          <th>Dato verificable</th>
+          <th>Dónde se comprueba</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Conectividad</td>
+          <td>Envío de ubicación a DGT 3.0 al activarse</td>
+          <td>Ficha del fabricante + listado DGT</td>
+        </tr>
+        <tr>
+          <td>Luz</td>
+          <td class="mono">360º · ≥ 30 min</td>
+          <td>Manual y marcado</td>
+        </tr>
+        <tr>
+          <td>Autonomía de pila</td>
+          <td class="mono">≥ 18 meses</td>
+          <td>Especificación DGT del dispositivo</td>
+        </tr>
+        <tr>
+          <td>Certificación</td>
+          <td>IDIADA o LCOE + nº de informe</td>
+          <td>Tulipa y listado dgt.es</td>
+        </tr>
+        <tr>
+          <td>Color / uso</td>
+          <td>Baliza amarilla, preferible en el techo</td>
+          <td>Instrucciones DGT</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 640 280" role="img" aria-labelledby="v16-title v16-desc">
+      <title id="v16-title">Colocación de la baliza V16</title>
+      <desc id="v16-desc">Coche visto de lado con la baliza en el techo y el conductor dentro.</desc>
+      <rect width="640" height="280" fill="#F5F3EE"></rect>
+      <path d="M70 190 H470 L500 150 H560 V190 H590" fill="none" stroke="#181A1B" stroke-width="4"></path>
+      <path d="M150 190 L190 120 H390 L450 190" fill="none" stroke="#181A1B" stroke-width="4"></path>
+      <circle cx="170" cy="198" r="22" fill="none" stroke="#181A1B" stroke-width="4"></circle>
+      <circle cx="470" cy="198" r="22" fill="none" stroke="#181A1B" stroke-width="4"></circle>
+      <rect x="292" y="78" width="36" height="22" fill="#C1121F"></rect>
+      <circle cx="310" cy="70" r="16" fill="#F4C430" stroke="#181A1B" stroke-width="2"></circle>
+      <text x="340" y="78" font-family="IBM Plex Mono, monospace" font-size="14" fill="#181A1B">V16 en el techo</text>
+      <text x="70" y="250" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B4332">Actívala sin pisar la calzada si puedes. Chaleco antes de salir.</text>
+    </svg>
+    <figcaption>Diagrama propio: la DGT recomienda llevarla en la guantera y colocarla en la parte más alta del vehículo.</figcaption>
+  </figure>
+
+  <h2>Cómo leer el listado sin que te la cuelen</h2>
+  <p>
+    El listado de la DGT no es un ranking. Es un censo. A 16 de diciembre de 2026 aparecen, entre
+    otros, certificados como <span class="chip">LCOE 2022110790G1</span> (Help Flash IoT),{' '}
+    <span class="chip">LCOE 2023010020G1</span> (FlashLED SOS),{' '}
+    <span class="chip">IDIADA PC24050316</span> (OSRAM LEDguardian Road Flare Signal V16 IoT) y
+    renovaciones de 2026 como <span class="chip">IDIADA PC26090124</span> (ISSE Safety Light 2).
+    Hay cientos de marcas. Algunas comparten hardware y cambian el serigrafiado.
+  </p>
+  <p>
+    Lo que tienes que hacer en la tienda, física o en Amazon.es: busca el modelo exacto en el
+    listado, no la marca genérica. Luego, cuando llegue el paquete, mira la tulipa. Si no aparece
+    el laboratorio y el número, no la dejes en la guantera como si estuviera homologada.
+  </p>
+
+  <section class="workshop">
+    <p class="block-label">Ficha de mantenimiento · baliza</p>
+    <ul>
+      <li>Anota fecha de compra y caducidad de conectividad si el fabricante la indica.</li>
+      <li>Prueba de luz un minuto, de día, una vez al trimestre. No la dejes años sin mirar la pila.</li>
+      <li>Sitio fijo: guantera o hueco de puerta. Debajo de la compra del maletero no sirve.</li>
+      <li>Si cambias de coche, la baliza viaja contigo. No es un extra del concesionario.</li>
+    </ul>
+  </section>
+
+  <h2>Casos reales en España</h2>
+  <p>
+    <strong>Diésel de 15 años que duerme en la calle.</strong> Ese coche ya tiene bastante con la
+    batería. La V16 no arranca el motor, pero si te quedas en el arcén de noche el problema deja
+    de ser mecánico y pasa a ser de visibilidad. Compra la baliza homologada antes que el
+    ambientador.
+  </p>
+  <p>
+    <strong>Furgoneta L2H2 de trabajo.</strong> El techo alto ayuda a que se vea la luz. Aun así,
+    si vas cargado y paras en un puerto, la conectividad importa: el siguiente camión no siempre
+    te ve a tiempo en una curva.
+  </p>
+  <p>
+    <strong>Moto.</strong> No es obligatoria. Sí es una buena idea si haces carretera. No la
+    compres «porque la multa», cómprala porque un motorista en el arcén es un blanco fácil.
+  </p>
+
+  <h2>Cuándo no necesitas comprar otra</h2>
+  <p>
+    Si ya tienes una V16 conectada que figura en el listado, la pila está en fecha y la prueba de
+    luz funciona, no hace falta la «versión 2026» del mismo trasto con otro color de caja. Cambia
+    de baliza cuando el certificado no cuadre, la conectividad haya caducado según el fabricante o
+    el dispositivo no encienda.
+  </p>
+
+  <h2>Rangos de precio, sin inventar la ficha</h2>
+  <p class="range-note">
+    Rango orientativo visto en el mercado español a finales de 2026, no un precio de Amazon:
+    muchas V16 conectadas certificadas se mueven en una franja media de unas pocas decenas de
+    euros; hay modelos de marca conocida por encima. El dato útil es el listado DGT, no el
+    descuento. Pulsa para ver el precio actual.
+  </p>
+  <div class="cta-row">
+    <AffiliateLink query="baliza V16 conectada homologada DGT" />
+    <AffiliateLink query="Help Flash IoT baliza V16" class="btn btn-ghost" label="Buscar Help Flash IoT en Amazon.es" />
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>V16 sin IoT / sin DGT 3.0: fuera de norma desde el 1 de enero de 2026.</li>
+      <li>Balizas USB recargables sin marcado de laboratorio: aunque alumbren, no están en el censo.</li>
+      <li>Packs de «triángulos + chaleco + V16 dudosa»: el pack no homologa la baliza.</li>
+      <li>Modelos cuyo certificado figura como vigencia finalizada y que no adquiriste en plazo.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <MistakesBlock>
+    <ul>
+      <li>Guardarla en el maletero: para activarla sales al carril sin luz propia.</li>
+      <li>Fiarte del título «homologada DGT» del anuncio sin cruzar el modelo en dgt.es.</li>
+      <li>No usar el chaleco porque «solo es un momento». El momento es justo cuando te atropellan.</li>
+      <li>Pensar que la ITV te lo va a recordar. No lo hace.</li>
+    </ul>
+  </MistakesBlock>
+</GuideLayout>

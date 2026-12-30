@@ -1,0 +1,12 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Errores caros que te ahorras' } = Astro.props;
+---
+
+<section class="mistakes">
+  <p class="block-label">{title}</p>
+  <slot />
+</section>

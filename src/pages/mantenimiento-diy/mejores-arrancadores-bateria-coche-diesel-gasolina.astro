@@ -1,0 +1,175 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import MistakesBlock from '../../components/MistakesBlock.astro';
+
+const pathname = '/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/';
+const title = 'Arrancadores de batería para coche gasolina y diésel';
+const description =
+  'Cómo elegir un arrancador 12V según cilindrada, combustible y si el coche duerme fuera. Amperios de pico, pinzas y cuándo basta un mantenedor.';
+const faq = [
+  {
+    q: '¿Qué son los amperios de pico?',
+    a: 'Es la corriente máxima que el fabricante declara durante un instante muy corto. Sirve para comparar, pero no es la corriente continua de arranque. En diésel frío mira también la cilindrada máxima que declara el fabricante.',
+  },
+  {
+    q: '¿Un arrancador de 600 A vale para un diésel?',
+    a: 'Para un diésel pequeño y templado, a veces. Para un 2.0 TDI que ha dormido a cero grados en la calle, quédate corto y vas a oír el clic del relé. El selector de esta web te da un mínimo orientativo.',
+  },
+  {
+    q: '¿Puedo arrancar un vehículo de 24V con uno de 12V?',
+    a: 'No. Furgones y camiones ligeros a 24V necesitan un equipo específico. Un booster de turismo no es un apaño: es otra instalación.',
+  },
+  {
+    q: '¿Sustituye a cambiar la batería?',
+    a: 'No. Si la batería no acepta carga o tiene más de cinco o seis inviernos duros, el arrancador te saca del apuro y el taller te dice si toca recambio.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  kicker="Guía pilar · Mantenimiento DIY"
+  published="2026-12-10"
+  modified="2026-12-30"
+  crumbs={[
+    { href: '/', label: 'Portada' },
+    { href: '/mantenimiento-diy/', label: 'Mantenimiento DIY' },
+    { href: pathname, label: 'Arrancadores de batería' },
+  ]}
+  faq={faq}
+>
+  <p class="lede">
+    El arrancador no es un capricho de maletero. Es el plan B del día que el diésel no gira porque
+    ha dormido fuera y la batería ya no da el CCA que daba en 2019. Si el coche duerme en plaza y
+    hace ruta cada día, igual te basta un mantenedor. Vamos a separar los dos casos.
+  </p>
+
+  <h2>Tabla orientativa de pico mínimo</h2>
+  <p class="range-note">
+    Cifras de taller, no de laboratorio. Sirven para no comprar a ciegas. El fabricante del
+    booster manda si declara una cilindrada máxima.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Motor</th>
+          <th class="mono">Cilindrada</th>
+          <th class="mono">Pico orientativo</th>
+          <th>Si duerme fuera / frío</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Gasolina</td>
+          <td class="mono">&lt; 1.4 L</td>
+          <td class="mono">400–600 A</td>
+          <td>Sube un peldaño</td>
+        </tr>
+        <tr>
+          <td>Gasolina</td>
+          <td class="mono">1.4–2.0 L</td>
+          <td class="mono">600–800 A</td>
+          <td class="mono">≥ 800–1000 A</td>
+        </tr>
+        <tr>
+          <td>Gasolina</td>
+          <td class="mono">&gt; 2.0 L</td>
+          <td class="mono">800–1200 A</td>
+          <td class="mono">≥ 1200 A</td>
+        </tr>
+        <tr>
+          <td>Diésel</td>
+          <td class="mono">&lt; 1.6 L</td>
+          <td class="mono">800–1000 A</td>
+          <td class="mono">≥ 1200 A</td>
+        </tr>
+        <tr>
+          <td>Diésel</td>
+          <td class="mono">1.6–2.2 L</td>
+          <td class="mono">1000–1500 A</td>
+          <td class="mono">≥ 1500–2000 A</td>
+        </tr>
+        <tr>
+          <td>Diésel / furgón 12V</td>
+          <td class="mono">&gt; 2.2 L</td>
+          <td class="mono">1500–2500 A</td>
+          <td>Mejor holgura que justo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 640 240" role="img" aria-labelledby="jump-title">
+      <title id="jump-title">Conexión de pinzas en batería 12V</title>
+      <rect width="640" height="240" fill="#F5F3EE"></rect>
+      <rect x="80" y="50" width="220" height="120" fill="none" stroke="#181A1B" stroke-width="3"></rect>
+      <rect x="110" y="70" width="50" height="28" fill="#C1121F"></rect>
+      <rect x="220" y="70" width="50" height="28" fill="#181A1B"></rect>
+      <text x="118" y="90" font-family="IBM Plex Mono, monospace" font-size="14" fill="#F5F3EE">+</text>
+      <text x="232" y="90" font-family="IBM Plex Mono, monospace" font-size="14" fill="#F5F3EE">−</text>
+      <text x="100" y="150" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#181A1B">Batería 12V</text>
+      <path d="M300 84 H420" stroke="#C1121F" stroke-width="4"></path>
+      <path d="M300 130 H420" stroke="#181A1B" stroke-width="4"></path>
+      <rect x="420" y="60" width="140" height="100" fill="none" stroke="#1B4332" stroke-width="3"></rect>
+      <text x="438" y="115" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1B4332">BOOSTER</text>
+      <text x="80" y="210" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B4332">Rojo al positivo. Negro a masa sólida, no a un tornillo pintado.</text>
+    </svg>
+    <figcaption>Diagrama propio: polaridad y masa. Si el booster pita o marca error, no insistas.</figcaption>
+  </figure>
+
+  <h2>Qué mirar en la ficha, además del pico</h2>
+  <ul>
+    <li>Protección contra polaridad inversa y pinzas con buen contacto.</li>
+    <li>Temperatura de uso: un litio barato se arruga bajo cero, justo cuando lo necesitas.</li>
+    <li>Puerto USB: útil, no es el criterio de compra.</li>
+    <li>Peso y funda: si no cabe en el hueco del maletero, se queda en casa.</li>
+  </ul>
+
+  <section class="workshop">
+    <p class="block-label">Caso · diésel de 15 años que duerme en la calle</p>
+    <p>
+      Motor 1.9 o 2.0 TDI, batería de 70–80 Ah con varios inviernos, trayectos cortos por ciudad.
+      Aquí el arrancador de 800 A se queda corto en enero. Busca holgura de{' '}
+      <span class="chip">1500–2000 A</span> de pico declarado y, sobre todo, un mantenedor si el
+      coche pasa días parado. El booster te saca del apuro; no recarga una batería sulfatada.
+    </p>
+  </section>
+
+  <h2>Cuándo no necesitas un arrancador</h2>
+  <p>
+    Si el coche duerme en garaje, hace kilómetros de verdad y la batería tiene menos de cuatro
+    años, un mantenedor de calidad y revisar bornes suele bastar. Tampoco compres un 3000 A para
+    un gasolina 1.2 de ciudad: pagas volumen y peso que no vas a usar.
+  </p>
+
+  <p class="range-note">
+    Rango orientativo de mercado, no precio Amazon: boosters compactos de gasolina en franja
+    baja-media; equipos con holgura diésel, más altos. Comprueba el precio actual en la ficha.
+  </p>
+  <div class="cta-row">
+    <AffiliateLink query="arrancador bateria coche diesel 12V" />
+    <a class="btn btn-ghost" href="/herramientas/selector-arrancador/">Usar el selector</a>
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Arrancadores sin declarar cilindrada máxima en diésel.</li>
+      <li>Equipos 12V anunciados como válidos para camión 24V.</li>
+      <li>Pinzas de cable fino que se calientan al primer intento largo.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <MistakesBlock>
+    <ul>
+      <li>Insistir diez veces seguidas: calientas motor de arranque y booster.</li>
+      <li>Conectar al revés y fiarte de que «ya saltará la protección».</li>
+      <li>Dejar el litio descargado meses en el maletero. Luego el plan B no arranca ni el plan B.</li>
+    </ul>
+  </MistakesBlock>
+</GuideLayout>

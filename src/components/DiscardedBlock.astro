@@ -1,0 +1,12 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Qué descartamos y por qué' } = Astro.props;
+---
+
+<section class="discard">
+  <p class="block-label">{title}</p>
+  <slot />
+</section>

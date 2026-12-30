@@ -1,0 +1,14 @@
+{
+  "name": "rutaygaraje",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ruta y Garaje — mantenimiento DIY, normativa DGT y equipamiento real para coche y camper en España.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  }
+}

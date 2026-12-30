@@ -1,0 +1,158 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import MistakesBlock from '../../components/MistakesBlock.astro';
+
+const pathname = '/coche-electrico/cargadores-portatiles-coche-electrico-schuko-tipo-2/';
+const title = 'Cargadores portátiles de coche eléctrico: Schuko y Tipo 2';
+const description =
+  'Guía de carga portátil en España: Schuko 8–10 A, cable Tipo 2, ICCB, potencias 2,3 a 7,4 kW y cuándo no debes cargar horas en un enchufe doméstico.';
+const faq = [
+  {
+    q: '¿Puedo cargar todas las noches en un Schuko?',
+    a: 'Puedes de forma puntual si la toma está en buen estado y el ICCB limita a 8–10 A. Como rutina diaria, un Schuko no está pensado para horas a plena carga. Lo razonable es un punto dedicado.',
+  },
+  {
+    q: '¿Qué diferencia hay entre el cable del coche y un cargador portátil?',
+    a: 'Muchos VE traen cable Tipo 2 para wallbox o punto público. El portátil con Schuko añade la electrónica ICCB para enchufe doméstico. No son el mismo objeto.',
+  },
+  {
+    q: '¿Un adaptador Schuko a Tipo 2 sin electrónica es seguro?',
+    a: 'No lo uses. La caja de control existe para limitar intensidad, detectar fallos y cortar. Un adaptador pasivo se salta esa protección.',
+  },
+  {
+    q: '¿Necesito trifásico para un portátil?',
+    a: 'Casi nunca. Los portátiles habituales trabajan en monofásico. El trifásico es cosa de wallbox e instalación.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  kicker="Guía pilar · Coche eléctrico"
+  published="2026-12-12"
+  modified="2026-12-30"
+  crumbs={[
+    { href: '/', label: 'Portada' },
+    { href: '/coche-electrico/', label: 'Coche eléctrico' },
+    { href: pathname, label: 'Cargadores portátiles' },
+  ]}
+  faq={faq}
+>
+  <p class="lede">
+    El cargador portátil es la rueda de recambio de la movilidad eléctrica: no es el sistema con
+    el que quieres vivir, pero el día que llegas al pueblo y solo hay un Schuko en el patio, te
+    alegra llevarlo. Lo que no vamos a hacer es venderte 7,4 kW de pegatina sobre un enchufe de
+    10 A.
+  </p>
+
+  <h2>Modos y cifras que importan</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Equipo</th>
+          <th class="mono">Intensidad típica</th>
+          <th class="mono">Potencia</th>
+          <th>Tiempo orientativo 10 kWh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Portátil Schuko</td>
+          <td class="mono">8–10 A · 230 V</td>
+          <td class="mono">1,8–2,3 kW</td>
+          <td class="mono">~4,5–5,5 h</td>
+        </tr>
+        <tr>
+          <td>Tipo 2 · 16 A</td>
+          <td class="mono">16 A · 230 V</td>
+          <td class="mono">3,7 kW</td>
+          <td class="mono">~2,7 h</td>
+        </tr>
+        <tr>
+          <td>Tipo 2 · 32 A</td>
+          <td class="mono">32 A · 230 V</td>
+          <td class="mono">7,4 kW</td>
+          <td class="mono">~1,4 h</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="range-note">
+    Tiempos orientativos, sin pérdidas ni curva de carga del coche. No son una promesa de autonomía.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 680 230" role="img" aria-labelledby="ev-title">
+      <title id="ev-title">Cadena de carga portátil</title>
+      <rect width="680" height="230" fill="#F5F3EE"></rect>
+      <rect x="30" y="70" width="120" height="70" fill="none" stroke="#181A1B" stroke-width="3"></rect>
+      <text x="52" y="110" font-family="IBM Plex Mono, monospace" font-size="14">SCHUKO</text>
+      <path d="M150 105 H210" stroke="#1B4332" stroke-width="4"></path>
+      <rect x="210" y="60" width="150" height="90" fill="none" stroke="#1B4332" stroke-width="3"></rect>
+      <text x="236" y="100" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1B4332">ICCB</text>
+      <text x="228" y="122" font-family="IBM Plex Sans, sans-serif" font-size="12">8–10 A</text>
+      <path d="M360 105 H420" stroke="#1B4332" stroke-width="4"></path>
+      <rect x="420" y="70" width="100" height="70" fill="none" stroke="#181A1B" stroke-width="3"></rect>
+      <text x="438" y="110" font-family="IBM Plex Mono, monospace" font-size="14">TIPO 2</text>
+      <path d="M520 105 H580" stroke="#181A1B" stroke-width="4"></path>
+      <text x="575" y="110" font-family="IBM Plex Sans, sans-serif" font-size="14">VE</text>
+      <text x="30" y="190" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B4332">Sin ICCB no hay carga doméstica seria. El adaptador pasivo se descarta.</text>
+    </svg>
+    <figcaption>Diagrama propio: Schuko → caja de control → conector Tipo 2 → coche.</figcaption>
+  </figure>
+
+  <h2>Casos de uso en España</h2>
+  <p>
+    <strong>Piso sin plaza con wallbox.</strong> El portátil no te inventa una plaza. Si aparcas
+    en la calle, tu carga es el punto público o el trabajo. Comprar un ICCB «por si acaso» solo
+    tiene sentido si de verdad hay un enchufe legal al que llegar.
+  </p>
+  <p>
+    <strong>Casa de pueblo el fin de semana.</strong> Aquí sí: Schuko en buen estado, circuito
+    conocido, 10 A y paciencia. Revisa que la base no esté floja ni amarilla. Un enchufe viejo
+    de cocina no es un punto de recarga.
+  </p>
+  <p>
+    <strong>Viaje con cable Tipo 2.</strong> En muchos puntos públicos el cable lo pones tú. Lleva
+    el Tipo 2 del amperaje que admita tu coche. El portátil Schuko no abre una manguera Tipo 2
+    del poste.
+  </p>
+
+  <h2>Cuándo no necesitas un portátil nuevo</h2>
+  <p>
+    Si el coche ya trae cable Tipo 2 y cargas en wallbox o en puntos con manguera, no compres un
+    segundo cable por inercia. Si ya tienes un ICCB que limita bien y no calienta, no lo cambies
+    por uno «más rápido» que promete 16 A en Schuko: esa promesa es precisamente la que hay que
+    desconfiar.
+  </p>
+
+  <p class="range-note">
+    Rango orientativo de mercado: cables Tipo 2 en franja media; portátiles Schuko con ICCB, algo
+    más altos según marca y longitud. Mira el precio actual, no una cifra de esta guía.
+  </p>
+  <div class="cta-row">
+    <AffiliateLink query="cargador portatil coche electrico schuko tipo 2" />
+    <AffiliateLink query="cable tipo 2 coche electrico 32A" class="btn btn-ghost" />
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Adaptadores Schuko–Tipo 2 sin caja de control.</li>
+      <li>Alargadores domésticos enrollados para «llegar al coche».</li>
+      <li>Cables sin amperaje grabado ni sección declarada.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <MistakesBlock>
+    <ul>
+      <li>Cargar a 10 A en una base floja toda la noche y no mirar si calienta.</li>
+      <li>Comprar 7,4 kW de cable cuando tu wallbox y tu contrato son de 3,7 kW.</li>
+      <li>Dejar el ICCB colgando del enchufe, haciendo palanca sobre la base.</li>
+    </ul>
+  </MistakesBlock>
+</GuideLayout>

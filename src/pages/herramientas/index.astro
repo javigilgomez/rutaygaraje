@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { tools } from '../../config/site';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/herramientas/', label: 'Herramientas' },
+];
+---
+
+<BaseLayout
+  title="Herramientas de guantera"
+  description="Selector de arrancador de batería y checklist imprimible de ITV, normativa DGT y escapada camper."
+  pathname="/herramientas/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Utiles, no widgets</p>
+  <h1>Herramientas de guantera</h1>
+  <p class="lede">
+    Dos cuentas que en el taller se hacen en un papel. Aquí quedan para el móvil, sin registro y
+    sin pedirte el correo.
+  </p>
+  <div class="cluster-grid">
+    {
+      tools.map((tool) => (
+        <article class="sheet">
+          <h2>
+            <a href={tool.href}>{tool.title}</a>
+          </h2>
+          <p>{tool.summary}</p>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

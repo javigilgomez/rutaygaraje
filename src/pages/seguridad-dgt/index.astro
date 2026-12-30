@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DgtNotice from '../../components/DgtNotice.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/seguridad-dgt/', label: 'Seguridad DGT' },
+];
+---
+
+<BaseLayout
+  title="Seguridad DGT: balizas V16 y equipamiento obligatorio"
+  description="Baliza V16 conectada obligatoria desde 2026, chaleco, rueda o kit. Qué pide el Reglamento General de Vehículos y qué ya no vale."
+  pathname="/seguridad-dgt/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Cuaderno 01 · Normativa al día</p>
+  <h1>Seguridad DGT y equipamiento obligatorio</h1>
+  <p class="lede">
+    En carretera no se discute con el folleto de Amazon. Se discute con el anexo XII del
+    Reglamento General de Vehículos y con el listado de balizas certificadas.
+  </p>
+
+  <DgtNotice>
+    <p>
+      Desde el <strong>1 de enero de 2026</strong> la V16 conectada sustituye a los triángulos.
+      Tiene que emitir luz <span class="chip">360º</span> al menos <span class="chip">30 min</span>,
+      conectarse a DGT 3.0 y estar certificada por IDIADA o LCOE. Motos: no es obligatoria, sí
+      recomendable. Chaleco: obligatorio llevarlo; hay que usarlo al ocupar calzada o arcén en vía
+      interurbana.
+    </p>
+  </DgtNotice>
+
+  <article class="sheet">
+    <p class="sheet-code">Guía pilar</p>
+    <h2>
+      <a href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">
+        Balizas V16 conectadas homologadas
+      </a>
+    </h2>
+    <p>
+      Cómo leer la tulipa, qué modelos aparecen en el listado DGT a diciembre de 2026 y por qué
+      una V16 «sin SIM» ya no es un apaño legal.
+    </p>
+  </article>
+
+  <h2>Dotación mínima del turismo</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Qué exige la norma</th>
+          <th>Nota de taller</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baliza V16 conectada</td>
+          <td>Anexo XII RGV. Único medio legal de preseñalización desde 2026.</td>
+          <td>Mejor en guantera, no debajo de la compra.</td>
+        </tr>
+        <tr>
+          <td>Chaleco alta visibilidad</td>
+          <td>CE, UNE EN 471 / equivalente, mínimo clase 2.</td>
+          <td>Uno por ocupante si vais a bajar varios.</td>
+        </tr>
+        <tr>
+          <td>Rueda o kit</td>
+          <td>Repuesto, temporal o sistema alternativo con garantías.</td>
+          <td>El kit no vale si el flanco está reventado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Triángulos como único medio: ya no preseñalizan legalmente un vehículo inmovilizado.</li>
+      <li>V16 sin conexión a DGT 3.0: válidas hasta el 31 de diciembre de 2025, no después.</li>
+      <li>Balizas «tipo V16» sin laboratorio en la tulipa: no entran aunque el anuncio diga homologada.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <div class="cta-row">
+    <AffiliateLink query="baliza V16 conectada homologada DGT" />
+    <AffiliateLink query="chaleco reflectante homologado coche" class="btn btn-ghost" />
+  </div>
+</BaseLayout>

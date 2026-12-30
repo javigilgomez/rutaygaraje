@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { amazonRel, amazonSearchUrl, amazonTag, amazonTarget } from '../../config/site';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/herramientas/', label: 'Herramientas' },
+  { href: '/herramientas/selector-arrancador/', label: 'Selector de arrancador' },
+];
+
+const searchBase = amazonSearchUrl('arrancador bateria coche');
+---
+
+<BaseLayout
+  title="Selector de arrancador de batería"
+  description="Calcula el amperaje de pico mínimo de un arrancador según combustible, cilindrada y si el coche duerme fuera o con frío."
+  pathname="/herramientas/selector-arrancador/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Herramienta · 12V</p>
+  <h1>Selector de arrancador de batería</h1>
+  <p class="lede">
+    Dinos el motor y dónde duerme el coche. Te devolvemos un pico mínimo orientativo y una
+    búsqueda filtrada en Amazon.es. No es un diagnóstico de batería.
+  </p>
+
+  <form class="tool-panel sheet" id="selector-form">
+    <label>
+      Combustible
+      <select name="fuel" required>
+        <option value="gasolina">Gasolina</option>
+        <option value="diesel">Diésel</option>
+      </select>
+    </label>
+    <label>
+      Cilindrada (litros)
+      <input name="cc" type="number" min="0.8" max="4.5" step="0.1" value="1.6" required />
+    </label>
+    <label>
+      Tensión del vehículo
+      <select name="volt">
+        <option value="12">12V (turismo / furgo ligera)</option>
+        <option value="24">24V (furgón / camión ligero)</option>
+      </select>
+    </label>
+    <label>
+      <span>
+        <input name="outdoor" type="checkbox" />
+        Duerme en la calle o en exterior
+      </span>
+    </label>
+    <label>
+      <span>
+        <input name="cold" type="checkbox" />
+        Arranques habituales con frío (cerca de 0 °C o menos)
+      </span>
+    </label>
+    <button class="btn" type="submit">Calcular mínimo</button>
+  </form>
+
+  <div class="result-box" id="selector-result" hidden>
+    <p class="block-label">Resultado de taller</p>
+    <p id="selector-text"></p>
+    <p class="range-note">
+      El pico es una cifra de comparación, no una garantía. Si el fabricante declara cilindrada
+      máxima, esa cifra manda. Tag actual: <span class="chip">{amazonTag}</span>
+    </p>
+    <p>
+      <a
+        id="selector-amazon"
+        class="btn"
+        href={searchBase}
+        rel={amazonRel}
+        target={amazonTarget}
+      >
+        Ver precio actual en Amazon.es
+        <span class="affiliate-note"> (enlace de afiliado)</span>
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#selector-form');
+  const result = document.querySelector<HTMLElement>('#selector-result');
+  const text = document.querySelector<HTMLElement>('#selector-text');
+  const link = document.querySelector<HTMLAnchorElement>('#selector-amazon');
+  const tag = new URL(link?.href || 'https://www.amazon.es').searchParams.get('tag') || 'rutaygaraje-21';
+
+  const tiers = [400, 600, 800, 1000, 1200, 1500, 2000, 2500, 3000];
+
+  function roundTier(value: number) {
+    return tiers.find((tier) => tier >= value) ?? 3000;
+  }
+
+  function baseAmps(fuel: string, cc: number) {
+    if (fuel === 'gasolina') {
+      if (cc < 1.4) return 500;
+      if (cc < 2.0) return 700;
+      if (cc < 3.0) return 1000;
+      return 1200;
+    }
+    if (cc < 1.6) return 900;
+    if (cc < 2.2) return 1300;
+    if (cc < 3.0) return 1800;
+    return 2200;
+  }
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const fuel = String(data.get('fuel'));
+    const cc = Number(data.get('cc'));
+    const volt = String(data.get('volt'));
+    const outdoor = data.get('outdoor') === 'on';
+    const cold = data.get('cold') === 'on';
+
+    if (!result || !text || !link) return;
+
+    if (volt === '24') {
+      text.textContent =
+        'Este vehículo declara 24V. Un arrancador de turismo 12V no sirve. Busca un equipo específico de 24V y confirma polaridad y bornes con el manual.';
+      const params = new URLSearchParams({
+        k: 'arrancador bateria 24V camion',
+        tag,
+        language: 'es_ES',
+      });
+      link.href = `https://www.amazon.es/s?${params.toString()}`;
+      result.hidden = false;
+      return;
+    }
+
+    let amps = baseAmps(fuel, cc);
+    if (outdoor) amps = Math.round(amps * 1.25);
+    if (cold) amps = Math.round(amps * 1.2);
+    const minPeak = roundTier(amps);
+    const fuelLabel = fuel === 'diesel' ? 'diésel' : 'gasolina';
+    const sleep = outdoor ? 'duerme fuera' : 'duerme a cubierto';
+    const weather = cold ? 'con frío' : 'sin frío extremo';
+
+    text.textContent = `Para un ${fuelLabel} de ${cc.toFixed(1)} L que ${sleep} y arranca ${weather}, busca un arrancador 12V con al menos ${minPeak} A de pico declarado y holgura de cilindrada diésel si aplica.`;
+
+    const query = `arrancador bateria coche ${fuelLabel} ${minPeak}A 12V`;
+    const params = new URLSearchParams({ k: query, tag, language: 'es_ES' });
+    link.href = `https://www.amazon.es/s?${params.toString()}`;
+    result.hidden = false;
+  });
+</script>

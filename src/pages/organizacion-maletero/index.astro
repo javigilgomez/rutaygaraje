@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/organizacion-maletero/', label: 'Organización y maletero' },
+];
+---
+
+<BaseLayout
+  title="Organización y maletero: cofres, barras, portabicis y cadenas"
+  description="Compresores portátiles, cofres de techo, barras, portabicicletas y cadenas. Medidas reales de maletero y carga."
+  pathname="/organizacion-maletero/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Cuaderno 05 · Carga y techo</p>
+  <h1>Organización y maletero</h1>
+  <p class="lede">
+    El maletero no crece porque el cofre sea aerodinámico en el anuncio. Mide el hueco, mira la
+    MMA y la carga máxima del techo, y deja sitio para la rueda, el chaleco y el compresor.
+  </p>
+
+  <article class="sheet">
+    <p class="sheet-code">Guía pilar</p>
+    <h2>
+      <a href="/organizacion-maletero/mejores-compresores-aire-portatiles-coche/">
+        Compresores de aire portátiles
+      </a>
+    </h2>
+    <p>
+      Caudal, ciclo de trabajo, toma de <span class="chip">12V</span> y por qué un compresor de
+      mechero tarda una eternidad en un 225/45 R17 bajo.
+    </p>
+  </article>
+
+  <h2>Antes de atornillar nada al techo</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pieza</th>
+          <th>Dato que hay que mirar</th>
+          <th>Error típico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Barras</td>
+          <td>Carga máxima del techo del fabricante, no la del anuncio de las barras.</td>
+          <td>Montar cofre + bicis y pasar el límite.</td>
+        </tr>
+        <tr>
+          <td>Cofres</td>
+          <td>Largo útil y altura de garaje.</td>
+          <td>Comprar 500 L para un compacto que no los necesita.</td>
+        </tr>
+        <tr>
+          <td>Portabicis</td>
+          <td>Portón, cámara trasera y matrícula visible.</td>
+          <td>Tapar luces o matrícula.</td>
+        </tr>
+        <tr>
+          <td>Cadenas</td>
+          <td>Medida exacta del neumático y holgura de paso de rueda.</td>
+          <td>Cadenas «universales» que no entran en llanta grande.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Redes de maletero que no se anclan: en una frenada el compra se convierte en proyectil.</li>
+      <li>Portabicis de portón sin comprobar el peso máximo de la puerta.</li>
+      <li>Compresores sin manómetro fiable: inflar a ojo destroza el neumático y el consumo.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <div class="cta-row">
+    <AffiliateLink query="compresor aire portatil coche 12v" />
+  </div>
+</BaseLayout>

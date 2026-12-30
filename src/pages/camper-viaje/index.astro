@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/camper-viaje/', label: 'Camper y viaje' },
+];
+---
+
+<BaseLayout
+  title="Camper y viaje: neveras 12V, energía y aislamiento"
+  description="Neveras de compresor 12V, estaciones de energía y aislantes para furgoneta y coche. Autonomía real sin placa solar de catálogo."
+  pathname="/camper-viaje/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Cuaderno 04 · Autonomía</p>
+  <h1>Camper y viaje</h1>
+  <p class="lede">
+    Una L2H2 sin placa solar puede viajar bien un fin de semana si la nevera, la batería auxiliar
+    y el aislamiento están dimensionados. Lo que no puede es alimentar un compresor de 45 litros
+    con la batería de arranque y cruzar los dedos el domingo.
+  </p>
+
+  <article class="sheet">
+    <p class="sheet-code">Guía pilar</p>
+    <h2>
+      <a href="/camper-viaje/neveras-compresor-12v-camper-autonomia/">
+        Neveras de compresor 12V y autonomía
+      </a>
+    </h2>
+    <p>
+      Consumo en amperios-hora, diferencia con la Peltier, y la cuenta de una noche a{' '}
+      <span class="chip">12V</span> sin sol.
+    </p>
+  </article>
+
+  <h2>Tres piezas que se dimensionan juntas</h2>
+  <ul>
+    <li><strong>Nevera de compresor:</strong> enfría de verdad a 35 °C de agosto en Extremadura.</li>
+    <li><strong>Batería auxiliar o estación:</strong> la de arranque no es un powerbank.</li>
+    <li><strong>Aislante:</strong> menos vatios perdidos por el techo y las puertas.</li>
+  </ul>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Neveras termoeléctricas Peltier vendidas como «nevera camper».</li>
+      <li>Estaciones de energía sin salida 12V estable cuando solo quieres alimentar la nevera.</li>
+      <li>Aislantes que tapan rejillas de ventilación del habitáculo.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <div class="cta-row">
+    <AffiliateLink query="nevera compresor 12v camper" />
+    <a class="btn btn-ghost" href="/herramientas/checklist-itv-viaje/">Checklist de escapada</a>
+  </div>
+</BaseLayout>

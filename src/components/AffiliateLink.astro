@@ -1,0 +1,17 @@
+---
+import { amazonRel, amazonSearchUrl, amazonTarget } from '../config/site';
+
+interface Props {
+  query: string;
+  label?: string;
+  class?: string;
+}
+
+const { query, label = 'Ver precio actual en Amazon.es', class: className = 'btn' } = Astro.props;
+const href = amazonSearchUrl(query);
+---
+
+<a class={className} href={href} rel={amazonRel} target={amazonTarget}>
+  {label}
+  <span class="affiliate-note"> (enlace de afiliado)</span>
+</a>

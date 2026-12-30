@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { amazonDisclosure, site } from '../config/site';
+import { breadcrumbLd } from '../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/aviso-legal/', label: 'Aviso legal' },
+];
+---
+
+<BaseLayout
+  title="Aviso legal"
+  description="Aviso legal de rutaygaraje.es: identificación del titular, condiciones de uso y declaración de afiliación a Amazon."
+  pathname="/aviso-legal/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="legal-prose">
+    <h1>Aviso legal</h1>
+    <p>
+      En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la
+      Información y de Comercio Electrónico (LSSI), se informa de los datos del sitio
+      <strong>{site.domain}</strong>.
+    </p>
+    <h2>Titular</h2>
+    <p>
+      El titular de este sitio es el responsable editorial de {site.name}. Los datos
+      identificativos exigidos por el artículo 10 de la LSSI (nombre o razón social, NIF,
+      domicilio y datos registrales si proceden) deben figurar aquí de forma permanente. Hasta
+      que el titular los complete, el canal de contacto es
+      <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+    <h2>Objeto</h2>
+    <p>
+      {site.name} publica información sobre mantenimiento DIY, normativa de tráfico y
+      equipamiento de coche y camper en España. No es un taller, ni un servicio de diagnosis, ni
+      un canal oficial de la DGT.
+    </p>
+    <h2>Afiliación</h2>
+    <p>{amazonDisclosure}</p>
+    <p>
+      Los enlaces a Amazon.es pueden ser enlaces de afiliado. El precio y la disponibilidad los
+      fija Amazon en el momento de la compra. Ver
+      <a href="/politica-afiliados/">política de afiliados</a>.
+    </p>
+    <h2>Propiedad intelectual</h2>
+    <p>
+      Textos, diagramas y diseño de este sitio pertenecen a su titular. Las marcas citadas
+      (DGT, Amazon, fabricantes) pertenecen a sus dueños y se usan solo para identificar
+      productos o normas.
+    </p>
+    <h2>Responsabilidad</h2>
+    <p>
+      Los contenidos se revisan con cuidado, pero no sustituyen el manual del vehículo, el
+      criterio de un taller ni el texto vigente del BOE o de la DGT. Antes de circular, contrasta
+      la normativa en las fuentes oficiales.
+    </p>
+  </article>
+</BaseLayout>

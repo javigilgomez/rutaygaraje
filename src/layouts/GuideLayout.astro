@@ -1,0 +1,50 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import DgtNotice from '../components/DgtNotice.astro';
+import Faq from '../components/Faq.astro';
+import { articleLd, breadcrumbLd, faqLd, type Crumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  kicker: string;
+  published: string;
+  modified: string;
+  crumbs: Crumb[];
+  faq: { q: string; a: string }[];
+  dgt?: boolean;
+}
+
+const { title, description, pathname, kicker, published, modified, crumbs, faq, dgt = false } =
+  Astro.props;
+
+const jsonLd = [articleLd({ title, description, pathname, published, modified }), breadcrumbLd(crumbs), faqLd(faq)];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  type="article"
+  published={published}
+  modified={modified}
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">{kicker}</p>
+  <h1>{title}</h1>
+  <p class="mono" style="font-size:0.85rem;">
+    Ficha de taller · publicado {published} · revisado {modified}
+  </p>
+  {
+    dgt && (
+      <DgtNotice>
+        <slot name="dgt" />
+      </DgtNotice>
+    )
+  }
+  <slot />
+  <Faq items={faq} />
+</BaseLayout>

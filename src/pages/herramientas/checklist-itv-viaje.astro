@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DgtNotice from '../../components/DgtNotice.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/herramientas/', label: 'Herramientas' },
+  { href: '/herramientas/checklist-itv-viaje/', label: 'Checklist ITV y viaje' },
+];
+
+const groups = [
+  {
+    title: 'Papeles y ITV',
+    items: [
+      'Permiso de circulación en el coche',
+      'Tarjeta ITV en vigor y pegatina visible si aplica',
+      'Seguro en vigor',
+      'Permiso de conducir',
+      'Fecha de próxima ITV anotada',
+    ],
+  },
+  {
+    title: 'Normativa DGT en carretera',
+    items: [
+      'Baliza V16 conectada, en listado DGT, en la guantera',
+      'Pila o batería de la V16 en fecha y prueba de luz hecha',
+      'Chaleco reflectante al alcance de la mano',
+      'Rueda de repuesto, temporal o kit + herramientas',
+      'Triángulos: ya no sustituyen a la V16 desde el 1 ene 2026',
+    ],
+  },
+  {
+    title: 'Estado del coche',
+    items: [
+      'Presión de neumáticos en frío, incluida la de repuesto',
+      'Luces, intermitentes y antiniebla',
+      'Limpiaparabrisas y líquido',
+      'Niveles: aceite, refrigerante, frenos',
+      'Bornes de batería limpios y apretados',
+    ],
+  },
+  {
+    title: 'Escapada camper',
+    items: [
+      'Nevera 12V probada y corte de baja tensión activo',
+      'Batería auxiliar cargada; la de arranque no es el plan nocturno',
+      'Agua, linterna y manta',
+      'Cables y fusibles de recambio',
+      'Checklist de gas si llevas instalación: llaves, ventilación, detector',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Checklist ITV, DGT y escapada camper"
+  description="Lista interactiva e imprimible: ITV, papeles, baliza V16, chaleco y preparación de viaje camper en España."
+  pathname="/herramientas/checklist-itv-viaje/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Herramienta · imprimible</p>
+  <h1>Checklist de ITV, DGT y escapada</h1>
+  <p class="lede">
+    Márcalo en el móvil o imprímelo para la guantera. La ITV mira el estado del vehículo; la
+    carretera mira también lo que llevas dentro.
+  </p>
+
+  <DgtNotice>
+    <p>
+      Desde el 1 de enero de 2026 la V16 conectada es obligatoria para preseñalizar. La ITV no
+      comprueba esa dotación. Esta lista cubre las dos cosas: inspección y viaje.
+    </p>
+  </DgtNotice>
+
+  <div class="cta-row no-print">
+    <button class="btn" type="button" id="print-checklist">Imprimir checklist</button>
+    <button class="btn btn-ghost" type="button" id="reset-checklist">Vaciar marcas</button>
+  </div>
+
+  <p class="print-only">Ruta y Garaje · checklist de guantera · rutaygaraje.es</p>
+
+  <form id="checklist-form">
+    {
+      groups.map((group) => (
+        <section class="check-group sheet">
+          <h2>{group.title}</h2>
+          {group.items.map((item) => (
+            <label class="check-item">
+              <input type="checkbox" name="item" value={item} />
+              <span>{item}</span>
+            </label>
+          ))}
+        </section>
+      ))
+    }
+  </form>
+
+  <p class="mono" id="checklist-progress">0 / 20 marcados</p>
+</BaseLayout>
+
+<script>
+  const storageKey = 'rutaygaraje-checklist-itv';
+  const form = document.querySelector<HTMLFormElement>('#checklist-form');
+  const progress = document.querySelector('#checklist-progress');
+  const boxes = [...(form?.querySelectorAll<HTMLInputElement>('input[type="checkbox"]') ?? [])];
+
+  function updateProgress() {
+    const done = boxes.filter((box) => box.checked).length;
+    if (progress) progress.textContent = `${done} / ${boxes.length} marcados`;
+    const saved = boxes.filter((box) => box.checked).map((box) => box.value);
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]') as string[];
+    boxes.forEach((box) => {
+      box.checked = saved.includes(box.value);
+    });
+  } catch {
+    localStorage.removeItem(storageKey);
+  }
+
+  boxes.forEach((box) => box.addEventListener('change', updateProgress));
+  updateProgress();
+
+  document.querySelector('#print-checklist')?.addEventListener('click', () => window.print());
+  document.querySelector('#reset-checklist')?.addEventListener('click', () => {
+    boxes.forEach((box) => {
+      box.checked = false;
+    });
+    updateProgress();
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { amazonDisclosure, amazonTag, site } from '../config/site';
+import { breadcrumbLd } from '../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/politica-afiliados/', label: 'Política de afiliados' },
+];
+---
+
+<BaseLayout
+  title="Política de afiliados"
+  description="Cómo funciona la afiliación de Amazon España en rutaygaraje.es: declaración obligatoria, enlaces sponsored y precios no inventados."
+  pathname="/politica-afiliados/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="legal-prose">
+    <h1>Política de afiliados</h1>
+    <p>{amazonDisclosure}</p>
+    <p>
+      {site.name} participa en el Programa de Afiliados de Amazon EU, un programa de publicidad
+      para afiliados diseñado para ofrecer a sitios web un modo de obtener comisiones por
+      publicidad, publicitando e incluyendo enlaces a Amazon.es.
+    </p>
+    <h2>Cómo se marcan los enlaces</h2>
+    <ul>
+      <li>Los botones dicen «Ver precio actual en Amazon.es».</li>
+      <li>Junto al enlace aparece «(enlace de afiliado)».</li>
+      <li>
+        Los enlaces usan <span class="chip">rel="nofollow sponsored noopener noreferrer"</span> y
+        se abren en una pestaña nueva.
+      </li>
+      <li>
+        El tag actual de esta compilación es <span class="chip">{amazonTag}</span>.
+      </li>
+    </ul>
+    <h2>Precios y valoraciones</h2>
+    <p>
+      No publicamos precios exactos ni estrellas de Amazon como si fueran nuestras. Cuando
+      aparece un rango, va etiquetado como orientativo de mercado. El precio válido es el que
+      ves en Amazon.es al abrir la ficha.
+    </p>
+    <p>
+      Amazon y su logo son marcas de Amazon.com, Inc. o de sus filiales. Esta web no está
+      patrocinada ni administrada por Amazon.
+    </p>
+    <h2>Independencia</h2>
+    <p>
+      La comisión no cambia el criterio de descarte. Si un producto no cumple norma o no sirve
+      para el caso, se queda fuera aunque venda mucho. Más detalle en
+      <a href="/como-analizamos/">cómo analizamos</a>.
+    </p>
+  </article>
+</BaseLayout>

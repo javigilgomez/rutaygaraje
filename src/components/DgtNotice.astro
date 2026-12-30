@@ -1,0 +1,12 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Normativa DGT al día' } = Astro.props;
+---
+
+<aside class="dgt-notice" role="note">
+  <strong class="stamp">{title}</strong>
+  <slot />
+</aside>

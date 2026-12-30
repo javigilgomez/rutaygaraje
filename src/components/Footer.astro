@@ -1,0 +1,30 @@
+---
+import { amazonDisclosure, clusters, legalNav, site } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>{site.name}</strong></p>
+      <p>{site.tagline}.</p>
+      <p class="affiliate-banner">{amazonDisclosure}</p>
+      <p class="affiliate-note">
+        Los precios y la disponibilidad en Amazon.es cambian. Aquí no publicamos precios exactos ni
+        valoraciones inventadas: el botón lleva a la ficha o búsqueda actual.
+      </p>
+    </div>
+    <div>
+      <p><strong>Cuadernos</strong></p>
+      <ul>
+        {clusters.map((cluster) => <li><a href={cluster.href}>{cluster.title}</a></li>)}
+        <li><a href="/herramientas/">Herramientas</a></li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Papeles</strong></p>
+      <ul>
+        {legalNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>

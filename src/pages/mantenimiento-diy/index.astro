@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import { breadcrumbLd } from '../../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/mantenimiento-diy/', label: 'Mantenimiento DIY' },
+];
+---
+
+<BaseLayout
+  title="Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores"
+  description="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."
+  pathname="/mantenimiento-diy/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <p class="kicker">Cuaderno 02 · Taller de garaje</p>
+  <h1>Mantenimiento DIY</h1>
+  <p class="lede">
+    El 80 % de las llamadas a la grúa en invierno empiezan igual: el coche ha dormido fuera, la
+    batería ya pedía jubilación y nadie tenía un plan B. El otro 20 % es un testigo y un OBD2
+    barato que no habla el protocolo de tu centralita.
+  </p>
+
+  <article class="sheet">
+    <p class="sheet-code">Guía pilar</p>
+    <h2>
+      <a href="/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/">
+        Arrancadores de batería para gasolina y diésel
+      </a>
+    </h2>
+    <p>
+      Amperios de pico, cilindrada, <span class="chip">12V</span> frente a{' '}
+      <span class="chip">24V</span> y cuándo un cargador de mantenimiento hace más que un booster.
+    </p>
+  </article>
+
+  <h2>Qué cubre este cuaderno</h2>
+  <ul>
+    <li>Arrancadores de litio: pico real, pinzas y protección contra polaridad inversa.</li>
+    <li>Cargadores y mantenedores: útiles si el coche duerme en plaza y hace pocos kilómetros.</li>
+    <li>OBD2: leer fallos está bien; borrar el testigo sin mirar la causa, no.</li>
+    <li>
+      Compresores: la guía larga está en
+      <a href="/organizacion-maletero/mejores-compresores-aire-portatiles-coche/">organización y maletero</a>,
+      porque casi siempre viven ahí.
+    </li>
+  </ul>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Arrancadores que solo publican «amperios pico» sin decir cilindrada máxima diésel.</li>
+      <li>Cables de pinzas de supermercado sin sección decente: se calientan y no arrancan un 2.0 TDI frío.</li>
+      <li>Interfaces OBD2 que prometen «diagnosis de concesionario» por cuatro duros.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <div class="cta-row">
+    <AffiliateLink query="arrancador bateria coche diesel 12V" />
+    <a class="btn btn-ghost" href="/herramientas/selector-arrancador/">Abrir selector</a>
+  </div>
+</BaseLayout>

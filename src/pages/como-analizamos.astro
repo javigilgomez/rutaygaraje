@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/schema';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: '/como-analizamos/', label: 'Cómo analizamos' },
+];
+---
+
+<BaseLayout
+  title="Cómo analizamos"
+  description="Método editorial de Ruta y Garaje: fuentes oficiales, tablas verificables, casos reales en España y qué no hacemos con precios ni notas de Amazon."
+  pathname="/como-analizamos/"
+  jsonLd={breadcrumbLd(crumbs)}
+>
+  <Breadcrumbs items={crumbs} />
+  <article class="legal-prose">
+    <p class="kicker">Método</p>
+    <h1>Cómo analizamos</h1>
+    <p class="lede">
+      Preferimos una tabla corta y comprobable a un ranking de diez productos con notas
+      inventadas.
+    </p>
+    <h2>Fuentes</h2>
+    <ul>
+      <li>Normativa: BOE, Reglamento General de Vehículos y páginas de la DGT.</li>
+      <li>Balizas V16: listado de marcas y modelos certificados en dgt.es.</li>
+      <li>Producto: ficha del fabricante, marcado y datos eléctricos declarados.</li>
+      <li>Uso: casos de carretera y camper en España, no escenarios de laboratorio.</li>
+    </ul>
+    <h2>Qué publicamos</h2>
+    <ul>
+      <li>Criterios de compra y de descarte.</li>
+      <li>Rangos orientativos, siempre etiquetados como tales.</li>
+      <li>Enlaces a Amazon.es para ver el precio actual.</li>
+    </ul>
+    <h2>Qué no publicamos</h2>
+    <ul>
+      <li>Precios exactos que caducan el mismo día.</li>
+      <li>Valoraciones medias de Amazon presentadas como ensayo propio.</li>
+      <li>Homologaciones que no podamos cruzar con el listado oficial.</li>
+    </ul>
+    <h2>Actualización</h2>
+    <p>
+      Las guías pilar llevan fecha de publicación y de revisión. La normativa DGT se contrasta
+      cuando cambia el listado o el reglamento. Si ves un dato desfasado, escribe a
+      hola@rutaygaraje.es.
+    </p>
+  </article>
+</BaseLayout>

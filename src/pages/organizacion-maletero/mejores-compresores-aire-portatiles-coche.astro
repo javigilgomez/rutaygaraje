@@ -1,0 +1,153 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import MistakesBlock from '../../components/MistakesBlock.astro';
+
+const pathname = '/organizacion-maletero/mejores-compresores-aire-portatiles-coche/';
+const title = 'Compresores de aire portátiles para coche';
+const description =
+  'Cómo elegir un compresor 12V: caudal, ciclo de trabajo, manómetro y tiempo real para inflar un 225/45 R17. Lo que no cabe en el maletero no sirve.';
+const faq = [
+  {
+    q: '¿Vale el compresor de mechero?',
+    a: 'Para un turismo y un pinchazo lento, a veces. Tarda, se calienta y muchos cortan por ciclo de trabajo. Si haces ruta o llevas furgo, mejor pinzas a batería y más caudal.',
+  },
+  {
+    q: '¿Qué presión pongo?',
+    a: 'La de la pegatina del marco de la puerta o la tapa de combustible, no la del flanco del neumático. El flanco marca el máximo, no la presión de uso.',
+  },
+  {
+    q: '¿El kit antipinchazos sustituye al compresor?',
+    a: 'El kit sella ciertos pinchazos de banda de rodadura. No repara un flanco reventado y a menudo deja la rueda baja: el compresor sigue haciendo falta.',
+  },
+  {
+    q: '¿Sirve para una furgoneta?',
+    a: 'Si el neumático es de carga y el volumen es mayor, necesitas más caudal y más ciclo de trabajo. Un mini de turismo se queda corto y se asa.',
+  },
+];
+---
+
+<GuideLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  kicker="Guía pilar · Organización y maletero"
+  published="2026-12-16"
+  modified="2026-12-30"
+  dgt
+  crumbs={[
+    { href: '/', label: 'Portada' },
+    { href: '/organizacion-maletero/', label: 'Organización y maletero' },
+    { href: pathname, label: 'Compresores portátiles' },
+  ]}
+  faq={faq}
+>
+  <p slot="dgt">
+    El Reglamento General de Vehículos pide rueda de repuesto, temporal o un sistema alternativo
+    con garantías. El kit y el compresor ayudan a seguir, pero no convierten un reventón de
+    flanco en una reparación. Chaleco y V16 van antes que el manómetro si estás en el arcén.
+  </p>
+
+  <p class="lede">
+    Un compresor bueno no se nota hasta el día que un 225/45 R17 amanece a{' '}
+    <span class="chip">1,4 bar</span> y la gasolinera de aire está cerrada. El malo se nota
+    enseguida: ruido de batidora, cable corto y diez minutos para subir medio bar.
+  </p>
+
+  <h2>Cifras que sí se pueden comparar</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th class="mono">Alimentación</th>
+          <th>Uso razonable</th>
+          <th>Límite</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mini mechero</td>
+          <td class="mono">12V · toma 10–15 A</td>
+          <td>Turismo, ajuste de presión</td>
+          <td>Ciclo corto, lento en rueda muy baja</td>
+        </tr>
+        <tr>
+          <td>Pinzas a batería</td>
+          <td class="mono">12V directo</td>
+          <td>Ruta, SUV, uso repetido</td>
+          <td>Hay que abrir capó o bornes accesibles</td>
+        </tr>
+        <tr>
+          <td>Batería propia</td>
+          <td class="mono">Litio interno</td>
+          <td>Sin cables, moto o bici también</td>
+          <td>Autonomía finita; recargar en casa</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="psi-title">
+      <title id="psi-title">Presión de uso frente a máximo del flanco</title>
+      <rect width="640" height="220" fill="#F5F3EE"></rect>
+      <circle cx="150" cy="110" r="70" fill="none" stroke="#181A1B" stroke-width="8"></circle>
+      <circle cx="150" cy="110" r="28" fill="none" stroke="#1B4332" stroke-width="4"></circle>
+      <text x="250" y="80" font-family="IBM Plex Mono, monospace" font-size="16" fill="#181A1B">Uso: pegatina puerta</text>
+      <text x="250" y="110" font-family="IBM Plex Mono, monospace" font-size="16" fill="#C1121F">Máx: flanco ≠ objetivo</text>
+      <text x="250" y="145" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#1B4332">Mide en frío. El manómetro barato miente.</text>
+    </svg>
+    <figcaption>Diagrama propio: la presión de trabajo la marca el fabricante del coche, no el máximo grabado en el neumático.</figcaption>
+  </figure>
+
+  <h2>Tiempo orientativo</h2>
+  <p class="range-note">
+    Orden de magnitud, no ensayo cronometrado de un modelo concreto: un mini de mechero puede
+    tardar varios minutos en subir un turismo de 1,5 a 2,3 bar; un equipo de pinzas con más
+    caudal lo hace antes y aguanta mejor una segunda rueda. Si el fabricante publica litros por
+    minuto, compara ese dato.
+  </p>
+
+  <section class="workshop">
+    <p class="block-label">Ficha de maletero</p>
+    <ul>
+      <li>Compresor + manguera + adaptadores de bici/balón si los usas.</li>
+      <li>Manómetro aparte si el del equipo es de juguete.</li>
+      <li>Sitio fijo: lateral del maletero, no debajo de la compra.</li>
+      <li>Prueba en casa una vez: el día del arcén no es el día de leer el manual.</li>
+    </ul>
+  </section>
+
+  <h2>Cuándo no necesitas un compresor nuevo</h2>
+  <p>
+    Si ya tienes uno que llega a la presión de tu coche, no se corta a los dos minutos y el
+    manómetro cuadra con uno de gasolinera, no lo cambies por el de moda. Si casi no usas el
+    coche y la gasolinera te pilla de paso, igual te basta revisar presión una vez al mes.
+  </p>
+
+  <p class="range-note">
+    Rango orientativo de mercado: minis de mechero en franja baja; equipos de pinzas o batería
+    propia, media. Precio actual en el botón.
+  </p>
+  <div class="cta-row">
+    <AffiliateLink query="compresor aire portatil coche 12v manometro" />
+  </div>
+
+  <DiscardedBlock>
+    <ul>
+      <li>Compresores sin manómetro usable.</li>
+      <li>Equipos que no declaran ciclo de trabajo y se apagan a mitad de rueda.</li>
+      <li>Cables de mechero tan finos que la toma se calienta.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <MistakesBlock>
+    <ul>
+      <li>Inflar en caliente y dar por buena la presión de la autopista.</li>
+      <li>Usar la presión máxima del flanco como objetivo.</li>
+      <li>Guardar el compresor sin probarlo desde la última ITV.</li>
+    </ul>
+  </MistakesBlock>
+</GuideLayout>
