@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ruta y Garaje">
-  <rect width="64" height="64" fill="#F5F3EE"/>
-  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#181A1B" stroke-width="3"/>
-  <path d="M10 42 L22 22 L32 36 L42 18 L54 42" fill="none" stroke="#1B4332" stroke-width="3.5" stroke-linejoin="round"/>
-  <rect x="10" y="46" width="44" height="4" fill="#C1121F"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 3L57 12.5V31.5C57 46.8 46.2 56.6 32 61C17.8 56.6 7 46.8 7 31.5V12.5L32 3Z" fill="#0F1115" stroke="#DC2626" stroke-width="3.5"/>
+  <path d="M16 26A16 16 0 0 1 48 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#0F1115" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.2"/>
+  <circle cx="43.5" cy="19.5" r="3" fill="#DC2626"/>
 </svg>

@@ -1,125 +1,243 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
-import DgtNotice from '../components/DgtNotice.astro';
-import { clusters, site, tools } from '../config/site';
-import { breadcrumbLd } from '../lib/schema';
+import { amazonDisclosure, clusters, site, tools } from '../config/site';
 
-const crumbs = [{ href: '/', label: 'Portada' }];
+const leadStory = {
+  tag: 'SEGURIDAD DGT · OBLIGATORIO 2026',
+  title: 'Balizas V16 conectadas homologadas DGT: guía real para no tirar el dinero',
+  summary:
+    'Desde el 1 de enero de 2026 los triángulos dejaron de servir para preseñalizar en España. Qué exige el listado oficial de DGT 3.0, cómo verificar el laboratorio IDIADA o LCOE en la tulipa y qué balizas descartamos.',
+  href: '/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/',
+  image: '/images/guia-v16.jpg',
+  alt: 'Baliza V16 conectada ámbar encendida sobre el techo de un coche en el arcén al anochecer',
+};
+
+const secondaryStories = [
+  {
+    tag: 'TALLER DE GARAJE',
+    title: 'Arrancadores de batería gasolina y diésel: amperaje real sin trucos',
+    summary:
+      'Para el diésel 2.0 que duerme en la calle y el gasolina de diario. Cómo leer el pico real y no quedarte tirado en enero.',
+    href: '/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/',
+    image: '/images/guia-arrancador.jpg',
+    alt: 'Capó abierto en garaje con arrancador de litio conectado a la batería del coche',
+  },
+  {
+    tag: 'CAMPER Y RUTA',
+    title: 'Neveras de compresor 12V y autonomía real para escapadas camper',
+    summary:
+      'Consumo en amperios-hora con calor español, corte de baja tensión y cuántas noches aguanta tu batería auxiliar sin placa solar.',
+    href: '/camper-viaje/neveras-compresor-12v-camper-autonomia/',
+    image: '/images/guia-camper.jpg',
+    alt: 'Interior de furgoneta camper abierta frente a un pinar costero en España al atardecer',
+  },
+];
+
+const bottomStories = [
+  {
+    tag: 'MALETERO Y DIAGNOSIS',
+    title: 'Compresores de aire portátiles para coche: presión en frío y tiempo real',
+    summary:
+      'De 2,0 a 2,5 bar sin sobrecalentar el cilindro. Batería vs toma de 12V y lo que de verdad merece sitio fijo en el maletero.',
+    href: '/organizacion-maletero/mejores-compresores-aire-portatiles-coche/',
+    image: '/images/guia-obd.jpg',
+    alt: 'Compresor de aire portátil digital y lector OBD2 sobre la alfombrilla del maletero',
+  },
+  {
+    tag: 'COCHE ELÉCTRICO',
+    title: 'Cargadores portátiles Schuko y Tipo 2: cuándo compensan frente al wallbox',
+    summary:
+      'Carga ocasional en garaje comunitario o segunda residencia en España: intensidades seguras de 8A/10A, protecciones y cables Tipo 2.',
+    href: '/coche-electrico/cargadores-portatiles-coche-electrico-schuko-tipo-2/',
+    image: '/images/hero-ruta.jpg',
+    alt: 'Turismo moderno en puerto de montaña español al atardecer',
+  },
+];
 ---
 
-<BaseLayout
-  title={site.name}
-  description={site.description}
-  pathname="/"
-  jsonLd={breadcrumbLd(crumbs)}
->
-  <section class="cover">
-    <div>
-      <p class="kicker">Portada · diciembre 2026</p>
-      <h1>El coche duerme en la calle. La normativa, no.</h1>
-      <p class="lede">
-        Esto no es un catálogo con estrellitas. Es un cuaderno de mecánica y una revista de ruta
-        para quien mantiene el coche en el garaje de casa, cruza media España un viernes y no
-        quiere pagar dos veces el mismo error.
+<BaseLayout title={site.name} description={site.description} pathname="/">
+  <section slot="hero" class="mag-hero" aria-label="Portada editorial">
+    <div class="mag-hero-media">
+      <img
+        src="/images/hero-ruta.jpg"
+        alt="Turismo europeo detenido en un puerto de montaña español al atardecer"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="mag-hero-overlay" aria-hidden="true"></div>
+    </div>
+    <div class="wrap mag-hero-content">
+      <p class="edition-tag">Motor · Mantenimiento · Camper · España</p>
+      <h1>Equipamiento real para carretera, garaje y camper</h1>
+      <p class="mag-hero-lede">
+        Guías técnicas sin humo para el coche de diario y la furgo de fin de semana: normativa DGT
+        2026 verificada, amperajes reales y lo que descartamos antes de pasar por caja.
       </p>
-      <p>
-        Desde el <span class="chip">1 ene 2026</span> la baliza <span class="chip">V16 conectada</span>{' '}
-        es el único medio legal para preseñalizar un vehículo inmovilizado. El diésel de quince
-        años sigue pidiendo batería cuando hiela. La furgoneta <span class="chip">L2H2</span> sin
-        placa solar no se convierte en camper por ponerle una nevera de camping.
-      </p>
-      <div class="cta-row">
-        <a class="btn" href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">Leer la guía V16</a>
-        <a class="btn btn-ghost" href="/herramientas/selector-arrancador/">Calcular arrancador</a>
+      <div class="hero-actions">
+        <a class="btn" href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">
+          Guía V16 DGT 2026
+        </a>
+        <a class="btn btn-hero-ghost" href="/herramientas/selector-arrancador/">
+          Selector de arrancador
+        </a>
+      </div>
+      <div class="hero-pills" aria-label="Acceso rápido">
+        <a class="hero-pill" href="/seguridad-dgt/">Seguridad DGT</a>
+        <a class="hero-pill" href="/mantenimiento-diy/">Mantenimiento DIY</a>
+        <a class="hero-pill" href="/camper-viaje/">Camper 12V</a>
+        <a class="hero-pill" href="/organizacion-maletero/">Maletero</a>
+        <a class="hero-pill" href="/coche-electrico/">Coche eléctrico</a>
       </div>
     </div>
-    <aside class="cover-aside">
-      <div class="issue-box">
-        <p class="kicker" style="color:#d8f3dc;">En este número</p>
-        <p>Cinco cuadernos. Cinco guías pilar. Dos herramientas de guantera.</p>
-        <p>
-          Si no necesitas comprar nada, lo vamos a decir. Si la DGT ya no admite un trasto, también.
-        </p>
-      </div>
-      <ol class="toc">
-        {
-          clusters.map((cluster) => (
-            <li>
-              <a href={cluster.href}>
-                <span class="num">{cluster.code}</span>
-                <span>
-                  <strong>{cluster.title}</strong>
-                  <br />
-                  {cluster.kicker}
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </aside>
   </section>
 
-  <DgtNotice>
-    <p>
-      Obligatorio desde el <strong>1 de enero de 2026</strong>: baliza V16 conectada a{' '}
-      <span class="chip">DGT 3.0</span>, certificada por <span class="chip">IDIADA</span> o{' '}
-      <span class="chip">LCOE</span>. Los triángulos y las V16 sin conexión ya no sirven para
-      preseñalizar. Listado oficial en dgt.es. La ITV no comprueba la baliza; la Guardia Civil sí
-      puede hacerlo en carretera. Multa orientativa por no llevarla: <span class="chip">80 €</span>.
-    </p>
-  </DgtNotice>
+  <p class="disclosure-bar no-print">{amazonDisclosure}</p>
 
-  <h2>Los cinco cuadernos</h2>
+  <div class="section-head">
+    <div>
+      <p class="kicker">En portada</p>
+      <h2>Guías y pruebas de redacción</h2>
+    </div>
+    <span class="section-head-tag">Edición España · 2026</span>
+  </div>
+
+  <div class="editorial-grid">
+    <article class="feature-card feature-card--lead">
+      <a class="feature-card-media" href={leadStory.href}>
+        <img src={leadStory.image} alt={leadStory.alt} loading="eager" decoding="async" />
+        <span class="feature-tag feature-tag--blue">{leadStory.tag}</span>
+      </a>
+      <div class="feature-card-body">
+        <h3>
+          <a href={leadStory.href}>{leadStory.title}</a>
+        </h3>
+        <p>{leadStory.summary}</p>
+        <a class="feature-link" href={leadStory.href}>Leer guía completa →</a>
+      </div>
+    </article>
+
+    <div class="secondary-stack">
+      {
+        secondaryStories.map((story) => (
+          <article class="feature-card feature-card--horizontal">
+            <a class="feature-card-media" href={story.href}>
+              <img src={story.image} alt={story.alt} loading="lazy" decoding="async" />
+              <span class="feature-tag">{story.tag}</span>
+            </a>
+            <div class="feature-card-body">
+              <h3>
+                <a href={story.href}>{story.title}</a>
+              </h3>
+              <p>{story.summary}</p>
+              <a class="feature-link" href={story.href}>Abrir guía →</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="feature-row-2">
+    {
+      bottomStories.map((story) => (
+        <article class="feature-card feature-card--horizontal">
+          <a class="feature-card-media" href={story.href}>
+            <img src={story.image} alt={story.alt} loading="lazy" decoding="async" />
+            <span class="feature-tag">{story.tag}</span>
+          </a>
+          <div class="feature-card-body">
+            <h3>
+              <a href={story.href}>{story.title}</a>
+            </h3>
+            <p>{story.summary}</p>
+            <a class="feature-link" href={story.href}>Abrir guía →</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <section class="dgt-strip" aria-label="Normativa DGT 2026">
+    <div>
+      <span class="dgt-strip-badge">Normativa DGT 2026 · En vigor</span>
+      <h2>Los triángulos ya no valen: verifica tu baliza V16 en el listado oficial</h2>
+      <p>
+        Desde el 1 de enero de 2026 solo es legal la baliza V16 conectada a DGT 3.0 con
+        certificado IDIADA o LCOE grabado en la tulipa. Comprueba el número de informe antes de
+        comprar o guardar una baliza vieja en la guantera.
+      </p>
+    </div>
+    <div class="dgt-strip-actions">
+      <a class="btn btn-blue" href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">
+        Consultar normativa V16
+      </a>
+      <AffiliateLink query="baliza V16 conectada homologada DGT" />
+    </div>
+  </section>
+
+  <section class="garage-showcase" aria-label="Herramientas interactivas de garaje">
+    <div class="garage-showcase-head">
+      <div>
+        <p class="kicker">Utilidades interactivas</p>
+        <h2>Herramientas de garaje</h2>
+      </div>
+      <a class="btn btn-hero-ghost" href="/herramientas/">Ver todas</a>
+    </div>
+    <div class="garage-tools-grid">
+      {
+        tools.map((tool) => (
+          <article class="garage-tool-card">
+            <p class="garage-tool-code">{tool.code}</p>
+            <h3>
+              <a href={tool.href}>{tool.title}</a>
+            </h3>
+            <p>{tool.summary}</p>
+            <div class="garage-tool-specs">
+              <span>{tool.specs}</span>
+              <a class="feature-link" href={tool.href}>Abrir →</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <p class="kicker">Cuadernos temáticos</p>
+      <h2>Todas las secciones</h2>
+    </div>
+    <span class="section-head-tag">5 bloques técnicos</span>
+  </div>
+
   <div class="cluster-grid">
     {
       clusters.map((cluster) => (
         <article class="sheet">
-          <p class="sheet-code">Cuaderno {cluster.code} · {cluster.kicker}</p>
+          <p class="sheet-code">
+            {cluster.code} · {cluster.kicker}
+          </p>
           <h3>
             <a href={cluster.href}>{cluster.title}</a>
           </h3>
           <p>{cluster.summary}</p>
-          <p>
-            <a href={cluster.guideHref}>{cluster.guideTitle}</a>
-          </p>
+          <a class="feature-link" href={cluster.guideHref}>
+            {cluster.guideTitle} →
+          </a>
         </article>
       ))
     }
   </div>
 
-  <h2>Guías pilar</h2>
-  <div class="guide-grid">
-    {
-      clusters.map((cluster) => (
-        <article class="sheet">
-          <p class="sheet-code">{cluster.title}</p>
-          <h3>
-            <a href={cluster.guideHref}>{cluster.guideTitle}</a>
-          </h3>
-          <p>Tablas, diagrama propio, casos de uso en España y bloque de descartes.</p>
-        </article>
-      ))
-    }
+  <div class="section-head">
+    <div>
+      <p class="kicker">Criterio editorial</p>
+      <h2>Manifiesto de taller</h2>
+    </div>
+    <a class="feature-link" href="/como-analizamos/">Cómo analizamos →</a>
   </div>
 
-  <h2>Herramientas de guantera</h2>
-  <div class="tool-grid cluster-grid">
-    {
-      tools.map((tool) => (
-        <article class="sheet">
-          <p class="sheet-code">Interactiva</p>
-          <h3>
-            <a href={tool.href}>{tool.title}</a>
-          </h3>
-          <p>{tool.summary}</p>
-        </article>
-      ))
-    }
-  </div>
-
-  <h2>Manifiesto de taller</h2>
   <div class="manifesto">
     <p>
       Hablamos de coches que existen: el gasolina de diario, el diésel que ya no entra en la ZBE
@@ -141,17 +259,4 @@ const crumbs = [{ href: '/', label: 'Portada' }];
       arranque gripado.
     </p>
   </div>
-
-  <section class="workshop">
-    <p class="block-label">Si solo vas a mirar una cosa hoy</p>
-    <p>
-      Comprueba que tu baliza aparece en el listado DGT y que en la tulipa se lee el laboratorio
-      y el número de informe. Luego mira la batería: si tiene más de cinco inviernos y el coche
-      duerme fuera, el selector de arrancador te ahorra comprar a ciegas.
-    </p>
-    <div class="cta-row">
-      <AffiliateLink query="baliza V16 conectada homologada DGT" />
-      <a class="btn btn-ghost" href="/como-analizamos/">Cómo analizamos</a>
-    </div>
-  </section>
 </BaseLayout>

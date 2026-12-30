@@ -7,9 +7,9 @@ export const site = {
   tagline:
     'Mantenimiento DIY, normativa DGT y equipamiento real para coche y camper en España',
   description:
-    'Cuaderno de mecánica y revista de ruta: balizas V16 conectadas, arrancadores, carga de VE, neveras 12V y maletero. Criterio de taller, casos reales en España y enlaces de afiliado a Amazon.es.',
+    'Revista de motor y mantenimiento real: balizas V16 conectadas, arrancadores, carga de VE, neveras 12V y maletero. Criterio técnico, normativa en España y enlaces de afiliado a Amazon.es.',
   email: 'hola@rutaygaraje.es',
-  issueLabel: 'Cuaderno de taller · España',
+  issueLabel: 'Motor · Mantenimiento · Camper · España',
 } as const;
 
 /** Tag de Amazon Afiliados España. */
@@ -52,7 +52,9 @@ export const clusters = [
     summary:
       'Baliza V16 conectada, chaleco, rueda o kit. Lo que pide el Reglamento General de Vehículos y lo que ya no vale desde el 1 de enero de 2026.',
     guideHref: '/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/',
-    guideTitle: 'Balizas V16 conectadas homologadas',
+    guideTitle: 'Balizas V16 conectadas homologadas DGT',
+    image: '/images/guia-v16.jpg',
+    imageAlt: 'Baliza V16 conectada ámbar encendida sobre el techo de un coche en el arcén al anochecer',
   },
   {
     slug: 'mantenimiento-diy',
@@ -64,6 +66,8 @@ export const clusters = [
       'Arrancadores, cargadores de batería, OBD2 y compresores. Para el diésel de 15 años que duerme en la calle y para el gasolina de diario.',
     guideHref: '/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/',
     guideTitle: 'Arrancadores de batería gasolina y diésel',
+    image: '/images/guia-arrancador.jpg',
+    imageAlt: 'Capó abierto en garaje con arrancador de litio conectado a la batería de un coche',
   },
   {
     slug: 'coche-electrico',
@@ -75,6 +79,8 @@ export const clusters = [
       'Cargadores portátiles, cables Tipo 2 y adaptadores. Schuko de emergencia frente a wallbox: cuándo cada uno tiene sentido y cuándo no.',
     guideHref: '/coche-electrico/cargadores-portatiles-coche-electrico-schuko-tipo-2/',
     guideTitle: 'Cargadores portátiles Schuko y Tipo 2',
+    image: '/images/hero-ruta.jpg',
+    imageAlt: 'Turismo moderno en puerto de montaña español al atardecer',
   },
   {
     slug: 'camper-viaje',
@@ -86,6 +92,8 @@ export const clusters = [
       'Neveras 12V de compresor, estaciones de energía y aislantes. Pensado para la L2H2 sin placa solar y para el coche que hace de furgo el fin de semana.',
     guideHref: '/camper-viaje/neveras-compresor-12v-camper-autonomia/',
     guideTitle: 'Neveras de compresor 12V y autonomía',
+    image: '/images/guia-camper.jpg',
+    imageAlt: 'Interior de furgoneta camper abierta frente a un pinar costero en España al atardecer',
   },
   {
     slug: 'organizacion-maletero',
@@ -97,18 +105,24 @@ export const clusters = [
       'Compresores, cofres, barras, portabicis y cadenas. Medidas de maletero, MMA y lo que de verdad cabe sin convertir el coche en un trastero.',
     guideHref: '/organizacion-maletero/mejores-compresores-aire-portatiles-coche/',
     guideTitle: 'Compresores de aire portátiles',
+    image: '/images/guia-obd.jpg',
+    imageAlt: 'Compresor de aire portátil digital y lector OBD2 sobre la alfombrilla del maletero',
   },
 ] as const;
 
 export const tools = [
   {
     href: '/herramientas/selector-arrancador/',
+    code: 'HERRAMIENTA 01',
+    specs: '12V · DIÉSEL / GASOLINA · AMPERAJE PICO',
     title: 'Selector de arrancador',
     summary:
       'Combustible, cilindrada y si el coche duerme fuera. Te dice el amperaje de pico mínimo y un enlace filtrado a Amazon.es.',
   },
   {
     href: '/herramientas/checklist-itv-viaje/',
+    code: 'HERRAMIENTA 02',
+    specs: 'ITV · NORMATIVA DGT · ESCAPADA CAMPER',
     title: 'Checklist ITV y viaje',
     summary:
       'ITV, V16, chaleco y escapada camper. Márcalo en el móvil o imprímelo limpio para la guantera.',

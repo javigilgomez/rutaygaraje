@@ -1,28 +1,25 @@
 ---
-import { clusters, site, tools } from '../config/site';
+import { clusters } from '../config/site';
 
 const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <div class="wrap">
-    <div class="mast-top">
-      <span>{site.issueLabel}</span>
-      <span>Actualizado 30 dic 2026</span>
-      <span>rutaygaraje.es</span>
-    </div>
-    <div class="brand-row">
-      <a class="brand" href="/">
-        <span class="brand-kicker">Revista de motor y cuaderno de mecánica</span>
-        <span class="brand-name">Ruta y Garaje</span>
-        <span class="brand-tag">{site.tagline}</span>
-      </a>
-      <button class="nav-toggle no-print" type="button" aria-expanded="false" aria-controls="menu-principal">
-        Índice
-      </button>
-    </div>
+  <div class="wrap header-bar">
+    <a class="brand" href="/" aria-label="Ruta y Garaje — Portada">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true">
+        <path d="M32 3L57 12.5V31.5C57 46.8 46.2 56.6 32 61C17.8 56.6 7 46.8 7 31.5V12.5L32 3Z" fill="#181C24" stroke="#DC2626" stroke-width="3.5"/>
+        <path d="M16 26A16 16 0 0 1 48 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+        <path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#0F1115" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.2"/>
+        <circle cx="43.5" cy="19.5" r="3" fill="#DC2626"/>
+      </svg>
+      <span class="brand-wordmark">
+        <span class="brand-name">RUTA <span class="brand-amp">Y</span> GARAJE</span>
+      </span>
+    </a>
+
     <nav class="site-nav" id="menu-principal" aria-label="Principal">
-      <a href="/" aria-current={path === '/' ? 'page' : undefined}>Portada</a>
       {
         clusters.map((cluster) => (
           <a href={cluster.href} aria-current={path.startsWith(cluster.href) ? 'page' : undefined}>
@@ -30,17 +27,24 @@ const path = Astro.url.pathname;
           </a>
         ))
       }
-      <a href="/herramientas/" aria-current={path.startsWith('/herramientas/') ? 'page' : undefined}>
+      <a class="nav-tools-link" href="/herramientas/" aria-current={path.startsWith('/herramientas/') ? 'page' : undefined}>
         Herramientas
       </a>
-      {
-        tools.map((tool) => (
-          <a href={tool.href} aria-current={path === tool.href ? 'page' : undefined}>
-            {tool.title}
-          </a>
-        ))
-      }
     </nav>
+
+    <button
+      class="nav-toggle no-print"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      aria-label="Abrir menú de navegación"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
   </div>
 </header>
 

@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import DgtNotice from '../components/DgtNotice.astro';
 import Faq from '../components/Faq.astro';
+import { amazonDisclosure } from '../config/site';
 import { articleLd, breadcrumbLd, faqLd, type Crumb } from '../lib/schema';
 
 interface Props {
@@ -15,10 +16,23 @@ interface Props {
   crumbs: Crumb[];
   faq: { q: string; a: string }[];
   dgt?: boolean;
+  coverImage?: string;
+  coverAlt?: string;
 }
 
-const { title, description, pathname, kicker, published, modified, crumbs, faq, dgt = false } =
-  Astro.props;
+const {
+  title,
+  description,
+  pathname,
+  kicker,
+  published,
+  modified,
+  crumbs,
+  faq,
+  dgt = false,
+  coverImage = '/images/hero-ruta.jpg',
+  coverAlt = title,
+} = Astro.props;
 
 const jsonLd = [articleLd({ title, description, pathname, published, modified }), breadcrumbLd(crumbs), faqLd(faq)];
 ---
@@ -30,21 +44,40 @@ const jsonLd = [articleLd({ title, description, pathname, published, modified })
   type="article"
   published={published}
   modified={modified}
+  image={coverImage}
   jsonLd={jsonLd}
 >
-  <Breadcrumbs items={crumbs} />
-  <p class="kicker">{kicker}</p>
-  <h1>{title}</h1>
-  <p class="mono" style="font-size:0.85rem;">
-    Ficha de taller · publicado {published} · revisado {modified}
-  </p>
-  {
-    dgt && (
-      <DgtNotice>
-        <slot name="dgt" />
-      </DgtNotice>
-    )
-  }
-  <slot />
-  <Faq items={faq} />
+  <article class="guide-article">
+    <Breadcrumbs items={crumbs} />
+    <header class="guide-header">
+      <p class="kicker">{kicker}</p>
+      <h1>{title}</h1>
+      <p class="guide-meta mono">
+        <span>Ficha de redacción</span>
+        <span>·</span>
+        <span>Publicado {published}</span>
+        <span>·</span>
+        <span>Revisado {modified}</span>
+      </p>
+      {
+        coverImage && (
+          <figure class="guide-cover">
+            <img src={coverImage} alt={coverAlt} loading="eager" decoding="async" />
+          </figure>
+        )
+      }
+      <p class="disclosure-bar no-print">{amazonDisclosure}</p>
+    </header>
+    {
+      dgt && (
+        <DgtNotice>
+          <slot name="dgt" />
+        </DgtNotice>
+      )
+    }
+    <div class="guide-body">
+      <slot />
+    </div>
+    <Faq items={faq} />
+  </article>
 </BaseLayout>
