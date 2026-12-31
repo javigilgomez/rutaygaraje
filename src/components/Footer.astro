@@ -33,6 +33,7 @@ import { amazonDisclosure, clusters, legalNav, site } from '../config/site';
       <p class="footer-heading">Editorial y legal</p>
       <ul>
         {legalNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><button type="button" class="cookie-settings-link" data-cookie-settings>Configurar cookies</button></li>
       </ul>
     </div>
   </div>
