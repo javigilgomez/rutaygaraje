@@ -63,6 +63,33 @@
   }
 </script><script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8099RQJEC"></script><script>(function(){const GA_MEASUREMENT_ID = "G-Q8099RQJEC";
 
+  // UTM de la sesión: se guardan al aterrizar (sessionStorage) para atribuir clic_amazon
+  // aunque el usuario navegue a otra página antes de pulsar un enlace de Amazon.
+  window.sessionUtm = function () {
+    var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var STORE = 'session-utm';
+    var out = {};
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(STORE) || '{}') || {};
+      KEYS.forEach(function (k) { if (saved[k]) out[k] = String(saved[k]); });
+    } catch (e) {}
+    try {
+      var q = new URLSearchParams(location.search);
+      var fresh = {};
+      var found = false;
+      KEYS.forEach(function (k) {
+        var v = q.get(k);
+        if (v) { fresh[k] = v.slice(0, 100); found = true; }
+      });
+      if (found) {
+        out = fresh;
+        try { sessionStorage.setItem(STORE, JSON.stringify(fresh)); } catch (e) {}
+      }
+    } catch (e) {}
+    return out;
+  };
+  window.sessionUtm();
+
   gtag('js', new Date());
   gtag('config', GA_MEASUREMENT_ID);
 
@@ -77,9 +104,16 @@
     var isAmazon = host === 'amazon.es' || host.endsWith('.amazon.es') || host === 'amzn.to' || host.endsWith('.amzn.to');
     if (!isAmazon) return;
     var text = (link.textContent || link.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+    var utm = window.sessionUtm ? window.sessionUtm() : {};
     window.gtag('event', 'clic_amazon', {
       site_domain: location.hostname,
       page_path: location.pathname,
+      page_location: location.href,
+      utm_source: utm.utm_source || '',
+      utm_medium: utm.utm_medium || '',
+      utm_campaign: utm.utm_campaign || '',
+      utm_content: utm.utm_content || '',
+      utm_term: utm.utm_term || '',
       link_url: href,
       link_text: text.slice(0, 100),
       amazon_tag: url.searchParams.get('tag') || '',
