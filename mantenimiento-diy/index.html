@@ -1,8 +1,68 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0F1115"><title>Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores | Ruta y Garaje</title><meta name="description" content="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."><link rel="canonical" href="https://rutaygaraje.es/mantenimiento-diy/"><meta name="robots" content="index,follow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><meta property="og:site_name" content="Ruta y Garaje"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website"><meta property="og:title" content="Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores | Ruta y Garaje"><meta property="og:description" content="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."><meta property="og:url" content="https://rutaygaraje.es/mantenimiento-diy/"><meta property="og:image" content="https://rutaygaraje.es/images/hero-ruta.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores | Ruta y Garaje"><meta name="twitter:description" content="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."><meta name="twitter:image" content="https://rutaygaraje.es/images/hero-ruta.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/sitemap-index.xml"><script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8099RQJEC"></script><script>(function(){const GA_MEASUREMENT_ID = "G-Q8099RQJEC";
-
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0F1115"><title>Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores | Ruta y Garaje</title><meta name="description" content="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."><link rel="canonical" href="https://rutaygaraje.es/mantenimiento-diy/"><meta name="robots" content="index,follow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><meta property="og:site_name" content="Ruta y Garaje"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website"><meta property="og:title" content="Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores | Ruta y Garaje"><meta property="og:description" content="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."><meta property="og:url" content="https://rutaygaraje.es/mantenimiento-diy/"><meta property="og:image" content="https://rutaygaraje.es/images/hero-ruta.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mantenimiento DIY: arrancadores, baterías, OBD2 y compresores | Ruta y Garaje"><meta name="twitter:description" content="Herramientas de garaje para gasolina y diésel: arrancadores, cargadores de batería, diagnosis OBD2 y presión de neumáticos."><meta name="twitter:image" content="https://rutaygaraje.es/images/hero-ruta.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="sitemap" href="/sitemap-index.xml"><script>
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
+
+  // Consent Mode v2: todo denegado por defecto, antes de cargar gtag.js
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+
+  // Elección guardada (localStorage 'cookie-consent', caducidad 12 meses)
+  window.cookieConsent = (function () {
+    var KEY = 'cookie-consent';
+    var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
+    function read() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        var data = JSON.parse(raw);
+        if (!data || (data.value !== 'granted' && data.value !== 'denied')) return null;
+        var t = Date.parse(data.date);
+        if (!t || Date.now() - t > MAX_AGE || t - Date.now() > 24 * 60 * 60 * 1000) {
+          localStorage.removeItem(KEY);
+          return null;
+        }
+        return data.value;
+      } catch (e) { return null; }
+    }
+    function save(value) {
+      try { localStorage.setItem(KEY, JSON.stringify({ value: value, date: new Date().toISOString() })); } catch (e) {}
+    }
+    function clearGaCookies() {
+      var host = location.hostname;
+      var parts = host.split('.');
+      var base = parts.length > 1 ? parts.slice(-2).join('.') : host;
+      var domains = ['', host, '.' + host, base, '.' + base];
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (!/^(_ga|_gid|_gat)/.test(name)) return;
+        domains.forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+    function apply(value) {
+      window.gtag('consent', 'update', {
+        analytics_storage: value === 'granted' ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      if (value !== 'granted') clearGaCookies();
+    }
+    return { read: read, save: save, apply: apply, clearGaCookies: clearGaCookies };
+  })();
+
+  if (window.cookieConsent.read() === 'granted') {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  }
+</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-Q8099RQJEC"></script><script>(function(){const GA_MEASUREMENT_ID = "G-Q8099RQJEC";
+
   gtag('js', new Date());
   gtag('config', GA_MEASUREMENT_ID);
 
@@ -26,4 +86,47 @@
       transport_type: 'beacon'
     });
   }, true);
-})();</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ruta y Garaje","url":"https://rutaygaraje.es","inLanguage":"es-ES","description":"Revista de motor y mantenimiento real: balizas V16 conectadas, arrancadores, carga de VE, neveras 12V y maletero. Criterio técnico, normativa en España y enlaces de afiliado a Amazon.es.","publisher":{"@type":"Organization","name":"Ruta y Garaje","url":"https://rutaygaraje.es"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portada","item":"https://rutaygaraje.es/"},{"@type":"ListItem","position":2,"name":"Mantenimiento DIY","item":"https://rutaygaraje.es/mantenimiento-diy/"}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.S5duqkr9.css"></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="/" aria-label="Ruta y Garaje — Portada"><svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true"><path d="M32 3L57 12.5V31.5C57 46.8 46.2 56.6 32 61C17.8 56.6 7 46.8 7 31.5V12.5L32 3Z" fill="#181C24" stroke="#DC2626" stroke-width="3.5"></path><path d="M16 26A16 16 0 0 1 48 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#0F1115" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.2"></path><circle cx="43.5" cy="19.5" r="3" fill="#DC2626"></circle></svg><span class="brand-wordmark"><span class="brand-name">RUTA <span class="brand-amp">Y</span> GARAJE</span></span></a><nav class="site-nav" id="menu-principal" aria-label="Principal"><a href="/seguridad-dgt/">Seguridad DGT</a><a href="/mantenimiento-diy/" aria-current="page">Mantenimiento DIY</a><a href="/coche-electrico/">Coche eléctrico</a><a href="/camper-viaje/">Camper y viaje</a><a href="/organizacion-maletero/">Organización y maletero</a><a class="nav-tools-link" href="/herramientas/">Herramientas</a></nav><button class="nav-toggle no-print" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button></div></header><script type="module">var e=document.querySelector(`.nav-toggle`),t=document.querySelector(`#menu-principal`);e?.addEventListener(`click`,()=>{let n=t?.classList.toggle(`is-open`);e.setAttribute(`aria-expanded`,n?`true`:`false`)});</script><main id="contenido" class="site-main"><div class="wrap"><nav class="breadcrumbs" aria-label="Migas de pan"><ol><li><a href="/">Portada</a></li><li><span aria-current="page">Mantenimiento DIY</span></li></ol></nav><p class="kicker">Cuaderno 02 · Taller de garaje</p><h1>Mantenimiento DIY</h1><p class="lede">El 80 % de las llamadas a la grúa en invierno empiezan igual: el coche ha dormido fuera, la batería ya pedía jubilación y nadie tenía un plan B. El otro 20 % es un testigo y un OBD2 barato que no habla el protocolo de tu centralita.</p><article class="sheet"><p class="sheet-code">Guía pilar</p><h2><a href="/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/">Arrancadores de batería para gasolina y diésel</a></h2><p>Amperios de pico, cilindrada, <span class="chip">12V</span> frente a <span class="chip">24V</span> y cuándo un cargador de mantenimiento hace más que un booster.</p></article><h2>Qué cubre este cuaderno</h2><ul><li>Arrancadores de litio: pico real, pinzas y protección contra polaridad inversa.</li><li>Cargadores y mantenedores: útiles si el coche duerme en plaza y hace pocos kilómetros.</li><li>OBD2: leer fallos está bien; borrar el testigo sin mirar la causa, no.</li><li>Compresores: la guía larga está en<a href="/organizacion-maletero/mejores-compresores-aire-portatiles-coche/">organización y maletero</a>, porque casi siempre viven ahí.</li></ul><section class="discard"><p class="block-label">Qué descartamos y por qué</p><ul><li>Arrancadores que solo publican «amperios pico» sin decir cilindrada máxima diésel.</li><li>Cables de pinzas de supermercado sin sección decente: se calientan y no arrancan un 2.0 TDI frío.</li><li>Interfaces OBD2 que prometen «diagnosis de concesionario» por cuatro duros.</li></ul></section><div class="cta-row"><a class="btn" href="https://www.amazon.es/s?k=arrancador+bateria+coche+diesel+12V&amp;tag=rutaygaraje-21&amp;language=es_ES" rel="nofollow sponsored noopener noreferrer" target="_blank">Ver precio actual en Amazon.es<span class="affiliate-note"> (enlace de afiliado)</span></a><a class="btn btn-ghost" href="/herramientas/selector-arrancador/">Abrir selector</a></div></div></main><footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand"><a class="brand footer-brand-link" href="/"><svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true"><path d="M32 3L57 12.5V31.5C57 46.8 46.2 56.6 32 61C17.8 56.6 7 46.8 7 31.5V12.5L32 3Z" fill="#181C24" stroke="#DC2626" stroke-width="3.5"></path><path d="M16 26A16 16 0 0 1 48 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#0F1115" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.2"></path><circle cx="43.5" cy="19.5" r="3" fill="#DC2626"></circle></svg><span class="brand-name">RUTA <span class="brand-amp">Y</span> GARAJE</span></a><p class="footer-tagline">Mantenimiento DIY, normativa DGT y equipamiento real para coche y camper en España.</p><p class="footer-disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p><p class="footer-note">Los precios y la disponibilidad en Amazon.es cambian. Aquí no publicamos precios exactos ni valoraciones inventadas: cada botón lleva a la ficha o búsqueda actual.</p></div><div><p class="footer-heading">Secciones</p><ul><li><a href="/seguridad-dgt/">Seguridad DGT</a></li><li><a href="/mantenimiento-diy/">Mantenimiento DIY</a></li><li><a href="/coche-electrico/">Coche eléctrico</a></li><li><a href="/camper-viaje/">Camper y viaje</a></li><li><a href="/organizacion-maletero/">Organización y maletero</a></li><li><a href="/herramientas/">Herramientas de garaje</a></li></ul></div><div><p class="footer-heading">Editorial y legal</p><ul><li><a href="/aviso-legal/">Aviso legal</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/politica-afiliados/">Política de afiliados</a></li><li><a href="/como-analizamos/">Cómo analizamos</a></li></ul></div></div><div class="wrap footer-bottom"><span>© 2026 Ruta y Garaje · rutaygaraje.es</span><span>Motor · Mantenimiento · Camper · España</span></div></footer></body></html>
+})();</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ruta y Garaje","url":"https://rutaygaraje.es","inLanguage":"es-ES","description":"Revista de motor y mantenimiento real: balizas V16 conectadas, arrancadores, carga de VE, neveras 12V y maletero. Criterio técnico, normativa en España y enlaces de afiliado a Amazon.es.","publisher":{"@type":"Organization","name":"Ruta y Garaje","url":"https://rutaygaraje.es"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portada","item":"https://rutaygaraje.es/"},{"@type":"ListItem","position":2,"name":"Mantenimiento DIY","item":"https://rutaygaraje.es/mantenimiento-diy/"}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.DY62nb1y.css"></head><body><a class="skip" href="#contenido">Saltar al contenido</a><header class="site-header"><div class="wrap header-bar"><a class="brand" href="/" aria-label="Ruta y Garaje — Portada"><svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" fill="none" aria-hidden="true"><path d="M32 3L57 12.5V31.5C57 46.8 46.2 56.6 32 61C17.8 56.6 7 46.8 7 31.5V12.5L32 3Z" fill="#181C24" stroke="#DC2626" stroke-width="3.5"></path><path d="M16 26A16 16 0 0 1 48 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#0F1115" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.2"></path><circle cx="43.5" cy="19.5" r="3" fill="#DC2626"></circle></svg><span class="brand-wordmark"><span class="brand-name">RUTA <span class="brand-amp">Y</span> GARAJE</span></span></a><nav class="site-nav" id="menu-principal" aria-label="Principal"><a href="/seguridad-dgt/">Seguridad DGT</a><a href="/mantenimiento-diy/" aria-current="page">Mantenimiento DIY</a><a href="/coche-electrico/">Coche eléctrico</a><a href="/camper-viaje/">Camper y viaje</a><a href="/organizacion-maletero/">Organización y maletero</a><a class="nav-tools-link" href="/herramientas/">Herramientas</a></nav><button class="nav-toggle no-print" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button></div></header><script type="module">var e=document.querySelector(`.nav-toggle`),t=document.querySelector(`#menu-principal`);e?.addEventListener(`click`,()=>{let n=t?.classList.toggle(`is-open`);e.setAttribute(`aria-expanded`,n?`true`:`false`)});</script><main id="contenido" class="site-main"><div class="wrap"><nav class="breadcrumbs" aria-label="Migas de pan"><ol><li><a href="/">Portada</a></li><li><span aria-current="page">Mantenimiento DIY</span></li></ol></nav><p class="kicker">Cuaderno 02 · Taller de garaje</p><h1>Mantenimiento DIY</h1><p class="lede">El 80 % de las llamadas a la grúa en invierno empiezan igual: el coche ha dormido fuera, la batería ya pedía jubilación y nadie tenía un plan B. El otro 20 % es un testigo y un OBD2 barato que no habla el protocolo de tu centralita.</p><article class="sheet"><p class="sheet-code">Guía pilar</p><h2><a href="/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/">Arrancadores de batería para gasolina y diésel</a></h2><p>Amperios de pico, cilindrada, <span class="chip">12V</span> frente a <span class="chip">24V</span> y cuándo un cargador de mantenimiento hace más que un booster.</p></article><h2>Qué cubre este cuaderno</h2><ul><li>Arrancadores de litio: pico real, pinzas y protección contra polaridad inversa.</li><li>Cargadores y mantenedores: útiles si el coche duerme en plaza y hace pocos kilómetros.</li><li>OBD2: leer fallos está bien; borrar el testigo sin mirar la causa, no.</li><li>Compresores: la guía larga está en<a href="/organizacion-maletero/mejores-compresores-aire-portatiles-coche/">organización y maletero</a>, porque casi siempre viven ahí.</li></ul><section class="discard"><p class="block-label">Qué descartamos y por qué</p><ul><li>Arrancadores que solo publican «amperios pico» sin decir cilindrada máxima diésel.</li><li>Cables de pinzas de supermercado sin sección decente: se calientan y no arrancan un 2.0 TDI frío.</li><li>Interfaces OBD2 que prometen «diagnosis de concesionario» por cuatro duros.</li></ul></section><div class="cta-row"><a class="btn" href="https://www.amazon.es/s?k=arrancador+bateria+coche+diesel+12V&amp;tag=rutaygaraje-21&amp;language=es_ES" rel="nofollow sponsored noopener noreferrer" target="_blank">Ver precio actual en Amazon.es<span class="affiliate-note"> (enlace de afiliado)</span></a><a class="btn btn-ghost" href="/herramientas/selector-arrancador/">Abrir selector</a></div></div></main><footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand"><a class="brand footer-brand-link" href="/"><svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" fill="none" aria-hidden="true"><path d="M32 3L57 12.5V31.5C57 46.8 46.2 56.6 32 61C17.8 56.6 7 46.8 7 31.5V12.5L32 3Z" fill="#181C24" stroke="#DC2626" stroke-width="3.5"></path><path d="M16 26A16 16 0 0 1 48 26" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path><path d="M21 50C21 41 37 40 37 31C37 25 31 22 28 19" stroke="#0F1115" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.2"></path><circle cx="43.5" cy="19.5" r="3" fill="#DC2626"></circle></svg><span class="brand-name">RUTA <span class="brand-amp">Y</span> GARAJE</span></a><p class="footer-tagline">Mantenimiento DIY, normativa DGT y equipamiento real para coche y camper en España.</p><p class="footer-disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p><p class="footer-note">Los precios y la disponibilidad en Amazon.es cambian. Aquí no publicamos precios exactos ni valoraciones inventadas: cada botón lleva a la ficha o búsqueda actual.</p></div><div><p class="footer-heading">Secciones</p><ul><li><a href="/seguridad-dgt/">Seguridad DGT</a></li><li><a href="/mantenimiento-diy/">Mantenimiento DIY</a></li><li><a href="/coche-electrico/">Coche eléctrico</a></li><li><a href="/camper-viaje/">Camper y viaje</a></li><li><a href="/organizacion-maletero/">Organización y maletero</a></li><li><a href="/herramientas/">Herramientas de garaje</a></li></ul></div><div><p class="footer-heading">Editorial y legal</p><ul><li><a href="/aviso-legal/">Aviso legal</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="/politica-afiliados/">Política de afiliados</a></li><li><a href="/como-analizamos/">Cómo analizamos</a></li><li><button type="button" class="cookie-settings-link" data-cookie-settings>Configurar cookies</button></li></ul></div></div><div class="wrap footer-bottom"><span>© 2026 Ruta y Garaje · rutaygaraje.es</span><span>Motor · Mantenimiento · Camper · España</span></div></footer><div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Aviso de cookies" aria-describedby="cookie-banner-text" hidden><div class="cookie-banner-inner"><p id="cookie-banner-text">Medimos las visitas y los clics hacia Amazon con Google Analytics. Sus cookies solo se guardan si pulsas «Aceptar».<a href="/privacidad/#cookies">Más información sobre cookies</a></p><div class="cookie-banner-actions"><button type="button" data-cookie-choice="denied">Rechazar</button><button type="button" data-cookie-choice="granted">Aceptar</button></div></div></div><script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    var cc = window.cookieConsent;
+    if (!banner || !cc) return;
+    var opener = null;
+
+    function show(focus, from) {
+      banner.hidden = false;
+      opener = from || null;
+      if (focus) {
+        var first = banner.querySelector('button[data-cookie-choice]');
+        if (first) first.focus({ preventScroll: true });
+      }
+    }
+    function hide() {
+      banner.hidden = true;
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    if (!cc.read()) show(false, null);
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-cookie-choice]') : null;
+      if (!btn) return;
+      var value = btn.getAttribute('data-cookie-choice');
+      cc.save(value);
+      cc.apply(value);
+      hide();
+    });
+
+    banner.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && cc.read()) hide();
+    });
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target && e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+      if (!trigger) return;
+      e.preventDefault();
+      show(true, trigger);
+    });
+  })();
+</script></body></html>
