@@ -67,6 +67,7 @@ const jsonLd = [articleLd({ title, description, pathname, published, modified })
         )
       }
       <p class="disclosure-bar no-print">{amazonDisclosure}</p>
+      <slot name="lead" />
     </header>
     {
       dgt && (

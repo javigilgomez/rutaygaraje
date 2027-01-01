@@ -1,0 +1,243 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import MistakesBlock from '../../components/MistakesBlock.astro';
+import { amazonProductUrl, amazonRel, amazonTarget } from '../../config/site';
+
+const pathname = '/mantenimiento-diy/equipamiento-coche-rebajas-enero/';
+const title = 'Rebajas de enero 2027: qué equipamiento de coche comprar y qué puede esperar';
+const description =
+  'Qué llevar en el maletero este invierno y qué comprar en las rebajas de enero: baliza V16 conectada, arrancador, compresor y chalecos, ordenado por prioridad y presupuesto.';
+const faq = [
+  {
+    q: '¿Sigue siendo obligatoria la baliza V16 conectada en 2027?',
+    a: 'Sí. Desde el 1 de enero de 2026 la V16 conectada a la plataforma DGT 3.0 es el único dispositivo válido para preseñalizar una avería en España. Si todavía llevas triángulos o una V16 sin conexión, esa es la primera compra del año.',
+  },
+  {
+    q: '¿Qué compro primero si tengo poco presupuesto?',
+    a: 'Primero lo obligatorio y lo que te deja tirado: la baliza V16 conectada si no la tienes, y un arrancador si tu batería ya da señales de cansancio en frío. El compresor y los accesorios de maletero pueden esperar unas semanas.',
+  },
+  {
+    q: '¿Merece la pena comprar un arrancador en enero?',
+    a: 'Si el coche duerme en la calle y la batería tiene varios inviernos, sí: enero y febrero son los meses en que más falla. Si el coche duerme en garaje y la batería es reciente, un mantenedor puede ser suficiente.',
+  },
+  {
+    q: '¿Cómo sé si una rebaja de accesorios de coche es real?',
+    a: 'Compara el precio actual con el de las semanas anteriores en el historial de precios y revisa que sea exactamente el mismo modelo y pack. En balizas, comprueba además que el modelo aparece en el listado de dispositivos conectados de la DGT.',
+  },
+];
+
+const rows = [
+  {
+    priority: '1 · Obligatorio',
+    item: 'Baliza V16 conectada DGT 3.0',
+    pick: 'Help Flash IoT+ o FlashLED SOS V16',
+    when: 'Ya, si no la llevas',
+    href: '/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/',
+    label: 'Balizas V16',
+    asin: 'B0FJ26W38W',
+  },
+  {
+    priority: '2 · Invierno',
+    item: 'Arrancador de batería 12V',
+    pick: 'NOCO Boost GB40 (gasolina) o GB70 (diésel)',
+    when: 'En rebajas, si la batería flojea en frío',
+    href: '/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/',
+    label: 'Arrancadores',
+    asin: 'B015TKUPIC',
+  },
+  {
+    priority: '3 · Seguridad',
+    item: 'Chaleco reflectante',
+    pick: 'Pack de 2 chalecos EN ISO 20471',
+    when: 'En rebajas, si falta alguno',
+    href: '/seguridad-dgt/',
+    label: 'Seguridad DGT',
+    asin: 'B0DDJH4C68',
+  },
+  {
+    priority: '4 · Maletero',
+    item: 'Compresor de aire portátil',
+    pick: 'Xiaomi Portable Air Compressor 2',
+    when: 'En rebajas o antes de un viaje largo',
+    href: '/organizacion-maletero/mejores-compresores-aire-portatiles-coche/',
+    label: 'Compresores',
+    asin: 'B0CBBP8BQX',
+  },
+  {
+    priority: '5 · Puede esperar',
+    item: 'Nevera 12V de compresor',
+    pick: 'Alpicool NCF45 40 L',
+    when: 'Antes de la temporada de escapadas, si no viajas ahora',
+    href: '/camper-viaje/neveras-compresor-12v-camper-autonomia/',
+    label: 'Neveras 12V',
+    asin: 'B0DQPL12G6',
+  },
+  {
+    priority: '6 · Puede esperar',
+    item: 'Cargador portátil para coche eléctrico',
+    pick: 'GONEO Schuko–Tipo 2 16A',
+    when: 'Solo si ya sabes dónde vas a cargar',
+    href: '/coche-electrico/cargadores-portatiles-coche-electrico-schuko-tipo-2/',
+    label: 'Cargadores VE',
+    asin: 'B0FPM7K4TF',
+  },
+];
+---
+
+<GuideLayout
+  coverImage="/images/guia-arrancador.jpg"
+  coverAlt="Capó abierto en un garaje con un arrancador de litio conectado a la batería del coche"
+  title={title}
+  description={description}
+  pathname={pathname}
+  kicker="Guía de compra · Rebajas de enero"
+  published="2027-01-01"
+  modified="2027-01-01"
+  crumbs={[
+    { href: '/', label: 'Portada' },
+    { href: '/mantenimiento-diy/', label: 'Mantenimiento DIY' },
+    { href: pathname, label: 'Rebajas de enero 2027' },
+  ]}
+  faq={faq}
+>
+  <section class="workshop" id="eleccion-rapida" slot="lead">
+    <p class="block-label">Elección rápida · si solo haces una compra</p>
+    <p>
+      Si todavía no llevas una <span class="chip">baliza V16 conectada</span> homologada, empieza
+      por ahí: es obligatoria desde el 1 de enero de 2026. Si ya la tienes y tu batería tose en
+      las mañanas frías, el siguiente paso es un arrancador acorde a tu motor.
+    </p>
+    <div class="cta-row">
+      <AffiliateLink asin="B0FJ26W38W" label="Ver Help Flash IoT+ V16 en Amazon.es" />
+      <AffiliateLink asin="B015TKUPIC" class="btn btn-ghost" label="Ver NOCO Boost GB40 en Amazon.es" />
+    </div>
+  </section>
+
+  <p class="lede">
+    Enero junta la cuesta después de Navidad con las mañanas más frías del año y las rebajas.
+    Es un buen momento para completar lo que falta en el maletero, siempre que empieces por lo
+    que te puede dejar tirado o te puede costar una multa, y no por lo que tiene el cartel más grande.
+  </p>
+
+  
+
+  <h2>Orden de compra para enero</h2>
+  <p class="range-note">
+    Ordenado por prioridad, no por descuento. No publicamos precios: cambian a diario y los verás
+    actualizados en cada ficha de Amazon.es.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Prioridad</th>
+          <th>Qué</th>
+          <th>Por dónde empezar</th>
+          <th>Cuándo</th>
+          <th>Guía</th>
+          <th>Ficha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              <td class="mono">{r.priority}</td>
+              <td>{r.item}</td>
+              <td>{r.pick}</td>
+              <td>{r.when}</td>
+              <td><a href={r.href}>{r.label}</a></td>
+              <td>
+                <a href={amazonProductUrl(r.asin)} rel={amazonRel} target={amazonTarget}>Ver en Amazon.es</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Lo obligatorio: baliza V16 conectada y chaleco</h2>
+  <p>
+    Si en la guantera siguen los triángulos, o una V16 antigua sin conexión, enero es el momento
+    de cambiarla. La baliza tiene que estar conectada a DGT 3.0 y aparecer en el listado oficial;
+    cómo comprobarlo lo explicamos en la{' '}
+    <a href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">guía de balizas V16 conectadas</a>.
+    Dos modelos que cumplen ese requisito son la{' '}
+    <a href={amazonProductUrl('B0FJ26W38W')} rel={amazonRel} target={amazonTarget}>Help Flash IoT+</a> y la{' '}
+    <a href={amazonProductUrl('B0CSPLYFXW')} rel={amazonRel} target={amazonTarget}>FlashLED SOS V16</a>.
+    Aprovecha para revisar que hay un chaleco por ocupante habitual; el{' '}
+    <a href={amazonProductUrl('B0DDJH4C68')} rel={amazonRel} target={amazonTarget}>pack de 2 chalecos EN ISO 20471</a>{' '}
+    resuelve el caso de quien viaja acompañado.
+  </p>
+
+  <h2>Invierno: arrancador según motor</h2>
+  <p>
+    Una batería con cuatro o cinco inviernos pierde capacidad justo cuando el aceite está espeso.
+    Para un gasolina de uso diario, el{' '}
+    <a href={amazonProductUrl('B015TKUPIC')} rel={amazonRel} target={amazonTarget}>NOCO Boost GB40</a>{' '}
+    (1000 A de pico declarados) suele dar margen. Para un diésel que duerme fuera, el{' '}
+    <a href={amazonProductUrl('B016UG6PWE')} rel={amazonRel} target={amazonTarget}>NOCO Boost GB70</a>{' '}
+    (2000 A) deja más holgura. La tabla por cilindrada está en la{' '}
+    <a href="/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/">guía de arrancadores</a>,
+    y el{' '}
+    <a href="/herramientas/selector-arrancador/">selector de arrancador</a> te da un mínimo orientativo.
+  </p>
+
+  <section class="workshop">
+    <p class="block-label">Caso · diésel de diario que duerme en la calle</p>
+    <p>
+      Si al girar la llave en enero el motor arranca más lento que en octubre, no esperes a quedarte
+      tirado un lunes a las siete. Un arrancador con holgura para diésel y revisar bornes y carga
+      de la batería cuestan menos disgustos que una grúa.
+    </p>
+  </section>
+
+  <h2>Maletero: compresor</h2>
+  <p>
+    Con el frío baja la presión de los neumáticos, y en enero se nota en la gasolinera. Un compresor
+    portátil como el{' '}
+    <a href={amazonProductUrl('B0CBBP8BQX')} rel={amazonRel} target={amazonTarget}>Xiaomi Portable Air Compressor 2</a>{' '}
+    permite corregirla en casa. Si vas justo de presupuesto, puede esperar a antes de un viaje largo.
+    Tiempos y tipos de alimentación, en la{' '}
+    <a href="/organizacion-maletero/mejores-compresores-aire-portatiles-coche/">guía de compresores</a>.
+  </p>
+
+  <h2>Lo que puede esperar</h2>
+  <p>
+    La <a href={amazonProductUrl('B0DQPL12G6')} rel={amazonRel} target={amazonTarget}>nevera Alpicool NCF45</a>{' '}
+    tiene sentido antes de las escapadas de primavera o verano, salvo que ya tengas viajes en
+    invierno. Mira antes el consumo y la autonomía en la{' '}
+    <a href="/camper-viaje/neveras-compresor-12v-camper-autonomia/">guía de neveras 12V</a>.
+    Con el <a href={amazonProductUrl('B0FPM7K4TF')} rel={amazonRel} target={amazonTarget}>cargador portátil GONEO Schuko–Tipo 2</a>{' '}
+    pasa algo parecido: cómpralo cuando sepas dónde vas a enchufar y a qué intensidad admite tu
+    instalación, como contamos en la{' '}
+    <a href="/coche-electrico/cargadores-portatiles-coche-electrico-schuko-tipo-2/">guía de cargadores portátiles</a>.
+  </p>
+
+  <div class="cta-row">
+    <AffiliateLink asin="B0CSPLYFXW" label="Ver FlashLED SOS V16 en Amazon.es" />
+    <AffiliateLink asin="B016UG6PWE" class="btn btn-ghost" label="Ver NOCO Boost GB70 en Amazon.es" />
+    <AffiliateLink asin="B0CBBP8BQX" class="btn btn-ghost" label="Ver Xiaomi Air Compressor 2 en Amazon.es" />
+    <AffiliateLink asin="B0DDJH4C68" class="btn btn-ghost" label="Ver pack de 2 chalecos en Amazon.es" />
+  </div>
+
+  <DiscardedBlock title="Cuándo NO comprar en rebajas">
+    <ul>
+      <li>Balizas V16 sin conexión o sin aparecer en el listado de la DGT, por baratas que estén.</li>
+      <li>Arrancadores que no declaran cilindrada máxima en diésel.</li>
+      <li>Packs de emergencia con muchos accesorios que no vas a usar y una baliza de dudosa homologación.</li>
+      <li>Un cargador de coche eléctrico comprado sin saber si tu enchufe y tu instalación lo admiten.</li>
+    </ul>
+  </DiscardedBlock>
+
+  <MistakesBlock>
+    <ul>
+      <li>Mirar solo el porcentaje de descuento sin comprobar el precio de las semanas anteriores.</li>
+      <li>Guardar el arrancador descargado en el maletero hasta el día que hace falta.</li>
+      <li>Comprar una segunda baliza «por si acaso» y seguir sin chaleco.</li>
+    </ul>
+  </MistakesBlock>
+</GuideLayout>
