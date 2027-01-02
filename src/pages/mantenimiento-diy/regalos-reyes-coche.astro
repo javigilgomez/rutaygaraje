@@ -1,0 +1,299 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import DiscardedBlock from '../../components/DiscardedBlock.astro';
+import Faq from '../../components/Faq.astro';
+import { amazonDisclosure, amazonProductUrl, amazonRel, amazonTarget } from '../../config/site';
+import { articleLd, breadcrumbLd, faqLd } from '../../lib/schema';
+
+const pathname = '/mantenimiento-diy/regalos-reyes-coche/';
+const title = 'Regalos de Reyes para amantes del coche, de última hora y por presupuesto';
+const description =
+  'Ideas de regalo de Reyes para quien conduce: soporte de móvil, chalecos, botiquín, manómetro, baliza V16 conectada, compresor y mantenedor de batería, ordenados por presupuesto.';
+
+const crumbs = [
+  { href: '/', label: 'Portada' },
+  { href: pathname, label: 'Regalos de Reyes' },
+];
+
+type Gift = { name: string; asin: string; why: string; who: string };
+
+const under30: Gift[] = [
+  {
+    name: 'APPS2Car soporte magnético para móvil',
+    asin: 'B077GSJTJ3',
+    why: 'Soporte magnético para el salpicadero, orientable 360°. Deja el móvil a la vista para el navegador sin sujetarlo en la mano.',
+    who: 'Para quien usa el móvil como GPS y lo lleva apoyado en el hueco del salpicadero.',
+  },
+  {
+    name: 'Pack de 2 chalecos reflectantes EN ISO 20471',
+    asin: 'B0DDJH4C68',
+    why: 'Dos chalecos homologados con su funda. Conviene llevar uno por ocupante habitual y tenerlos al alcance desde el asiento.',
+    who: 'Para quien viaja acompañado y solo lleva un chaleco, o ninguno.',
+  },
+  {
+    name: 'Motorkit botiquín de primeros auxilios para coche',
+    asin: 'B0H2VRX5G3',
+    why: 'Botiquín con varios compartimentos que incluye manta térmica. Se guarda en el maletero y no estorba.',
+    who: 'Para quien hace viajes largos o lleva niños en el coche.',
+  },
+  {
+    name: 'Lámpara LED de 800 lúmenes con base magnética',
+    asin: 'B0DHCR1TCB',
+    why: 'Lámpara de trabajo orientable que se pega con imán al capó o a la carrocería. Libera las manos al revisar el motor o cambiar una rueda de noche.',
+    who: 'Para quien hace el mantenimiento en el garaje o aparca en sitios sin luz.',
+  },
+  {
+    name: 'Aspirador de mano sin cable para coche',
+    asin: 'B0FX2LWZ23',
+    why: 'Aspirador recargable con filtro HEPA lavable para migas, arena y pelo de mascota en asientos y alfombrillas.',
+    who: 'Para quien lleva a los niños al colegio o al perro en el maletero.',
+  },
+  {
+    name: 'ENDARK manómetro digital de presión de neumáticos',
+    asin: 'B0755V8JY2',
+    why: 'Manómetro digital de bolsillo para comprobar la presión en frío. Con las heladas de enero la presión baja y se nota en el consumo.',
+    who: 'Para quien revisa el coche antes de salir de viaje.',
+  },
+];
+
+const under50: Gift[] = [
+  {
+    name: 'Help Flash IoT+ baliza V16 conectada',
+    asin: 'B0FJ26W38W',
+    why: 'Baliza V16 conectada a DGT 3.0, la única válida para preseñalizar una avería desde el 1 de enero de 2026. Lleva funda de neopreno.',
+    who: 'Para quien todavía lleva triángulos o una V16 antigua sin conexión.',
+  },
+  {
+    name: 'SNOWGO cadenas textiles para nieve, juego de 2',
+    asin: 'B0CSDXVKB4',
+    why: 'Fundas textiles homologadas según la norma 16662-1, más fáciles de colocar que las cadenas metálicas. Hay que elegir la talla según el neumático.',
+    who: 'Para quien sube a la sierra o viaja a zonas de nieve en invierno.',
+  },
+  {
+    name: 'Xiaomi Portable Air Compressor 2',
+    asin: 'B0CBBP8BQX',
+    why: 'Compresor a batería con pantalla y parada automática al llegar a la presión elegida. Sirve para coche, moto y bici.',
+    who: 'Para quien se encuentra las ruedas bajas en invierno y no quiere depender de la gasolinera.',
+  },
+];
+
+const from50: Gift[] = [
+  {
+    name: 'MICHELIN 9519 compresor de aire programable 12V',
+    asin: 'B00KMZZJWC',
+    why: 'Compresor que se enchufa a la toma de 12V y permite programar la presión. Pensado para quien prefiere no depender de una batería interna.',
+    who: 'Para quien hace muchos kilómetros o viaja con remolque o caravana.',
+  },
+  {
+    name: 'CTEK CT5 Start/Stop cargador y mantenedor 12V',
+    asin: 'B014URJ77U',
+    why: 'Cargador de mantenimiento para baterías de 12V, incluidas las de coches con Start/Stop. Mantiene la carga si el coche pasa semanas parado.',
+    who: 'Para quien tiene un segundo coche, una moto o un clásico que duerme en el garaje.',
+  },
+];
+
+const faq = [
+  {
+    q: '¿Qué regalo de coche es útil si no sé qué lleva ya?',
+    a: 'Lo más seguro es algo que se usa siempre: un soporte de móvil, un manómetro o una lámpara de trabajo. Si sabes que todavía lleva triángulos, una baliza V16 conectada es el regalo con más sentido este año.',
+  },
+  {
+    q: '¿Llega a tiempo para Reyes si lo pido estos días?',
+    a: 'Depende del vendedor, del producto y de tu dirección. Mira la fecha de entrega que muestra la ficha de Amazon.es antes de pagar y, si no llega antes del 6 de enero, elige otra opción.',
+  },
+  {
+    q: '¿Cómo elijo la talla de unas cadenas textiles?',
+    a: 'Mira la medida del neumático en el flanco, por ejemplo 205/55 R16, y compárala con la tabla de tallas de la ficha. Si dudas entre dos tallas, sigue lo que indique el fabricante.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  type="article"
+  published="2027-01-02"
+  modified="2027-01-02"
+  image="/images/hero-ruta.jpg"
+  jsonLd={[articleLd({ title, description, pathname, published: '2027-01-02', modified: '2027-01-02' }), breadcrumbLd(crumbs), faqLd(faq)]}
+>
+  <article class="guide-article reyes">
+    <Breadcrumbs items={crumbs} />
+    <header class="guide-header">
+      <p class="kicker">Regalos de Reyes · Última hora</p>
+      <h1>Regalos de Reyes para amantes del coche</h1>
+    </header>
+
+    <section class="workshop reyes-lead" id="eleccion-rapida">
+      <p class="block-label">Si solo regalas una cosa</p>
+      <p>
+        Si todavía lleva triángulos o una V16 sin conexión, regálale la{' '}
+        <span class="chip">Help Flash IoT+</span>, conectada a DGT 3.0 y obligatoria desde 2026.
+      </p>
+      <div class="cta-row">
+        <AffiliateLink asin="B0FJ26W38W" label="Ver Help Flash IoT+ V16 en Amazon.es" />
+      </div>
+      <p class="reyes-delivery">
+        <strong>Comprueba la fecha de entrega en Amazon antes de comprar.</strong>
+        Reyes es el martes 6 de enero.
+      </p>
+      <nav class="reyes-jump" aria-label="Ir a un presupuesto">
+        <a href="#menos-de-30">Menos de 30 €</a>
+        <a href="#menos-de-50">Menos de 50 €</a>
+        <a href="#de-50-a-150">De 50 a 150 €</a>
+      </nav>
+    </section>
+
+    <p class="disclosure-bar no-print">{amazonDisclosure}</p>
+
+    <div class="guide-body">
+      <p class="lede">
+        Para regalar algo de coche, piensa en lo que esa persona hace con él:
+        ir al trabajo cada día, subir a la sierra o tenerlo parado semanas. Aquí
+        van once ideas ordenadas por lo que cuestan, con el motivo y para quién
+        encaja cada una. Los tramos salen del precio que mostraba cada ficha de
+        Amazon.es el 2 de enero de 2027; pueden cambiar, así que confírmalo en la ficha.
+      </p>
+      <p>
+        Si buscas equipamiento para tu propio coche, la{' '}
+        <a href="/mantenimiento-diy/equipamiento-coche-rebajas-enero/">guía de rebajas de enero</a>{' '}
+        lo ordena por prioridad.
+      </p>
+
+      <section class="reyes-group" id="menos-de-30">
+        <h2>Menos de 30 €</h2>
+        <ul class="reyes-list">
+          {under30.map((g) => (
+            <li class="reyes-item">
+              <h3><a href={amazonProductUrl(g.asin)} rel={amazonRel} target={amazonTarget}>{g.name}</a></h3>
+              <p>{g.why}</p>
+              <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+              <div class="cta-row"><AffiliateLink asin={g.asin} label={`Ver ${g.name} en Amazon.es`} /></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="reyes-group" id="menos-de-50">
+        <h2>Menos de 50 €</h2>
+        <ul class="reyes-list">
+          {under50.map((g) => (
+            <li class="reyes-item">
+              <h3><a href={amazonProductUrl(g.asin)} rel={amazonRel} target={amazonTarget}>{g.name}</a></h3>
+              <p>{g.why}</p>
+              <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+              <div class="cta-row"><AffiliateLink asin={g.asin} label={`Ver ${g.name} en Amazon.es`} /></div>
+            </li>
+          ))}
+        </ul>
+        <p>
+          Antes de regalar una baliza, comprueba que el modelo aparece en el listado
+          de dispositivos conectados de la DGT. Lo explicamos en la{' '}
+          <a href="/seguridad-dgt/balizas-v16-conectadas-homologadas-dgt/">guía de balizas V16 conectadas</a>.
+        </p>
+      </section>
+
+      <section class="reyes-group" id="de-50-a-150">
+        <h2>De 50 a 150 €</h2>
+        <ul class="reyes-list">
+          {from50.map((g) => (
+            <li class="reyes-item">
+              <h3><a href={amazonProductUrl(g.asin)} rel={amazonRel} target={amazonTarget}>{g.name}</a></h3>
+              <p>{g.why}</p>
+              <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
+              <div class="cta-row"><AffiliateLink asin={g.asin} label={`Ver ${g.name} en Amazon.es`} /></div>
+            </li>
+          ))}
+        </ul>
+        <p>
+          Los arrancadores de batería NOCO que recomendamos en la{' '}
+          <a href="/mantenimiento-diy/mejores-arrancadores-bateria-coche-diesel-gasolina/">guía de arrancadores</a>{' '}
+          aparecían sin stock en Amazon.es el 2 de enero, así que no los incluimos como regalo esta semana.
+        </p>
+      </section>
+
+      <figure class="guide-cover reyes-cover">
+        <img
+          src="/images/hero-ruta.jpg"
+          alt="Turismo europeo detenido en un puerto de montaña español al atardecer"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Antes de un viaje de invierno conviene revisar presión, chaleco y baliza.</figcaption>
+      </figure>
+
+      <DiscardedBlock title="Qué evitar al regalar para el coche">
+        <ul>
+          <li>Balizas V16 sin conexión o que no aparecen en el listado de la DGT.</li>
+          <li>Cadenas o fundas sin comprobar la medida del neumático.</li>
+          <li>Packs de emergencia con muchos accesorios que no se van a usar.</li>
+          <li>Accesorios específicos de un modelo de coche si no sabes cuál tiene.</li>
+        </ul>
+      </DiscardedBlock>
+
+      <Faq items={faq} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .reyes h1 {
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    margin-bottom: 0.8rem;
+  }
+  .reyes-lead {
+    margin-top: 0.4rem;
+  }
+  .reyes-delivery {
+    margin: 0.7rem 0 0;
+    font-size: 0.95rem;
+  }
+  .reyes-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .reyes-jump a {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .reyes-group {
+    margin-top: 2rem;
+    scroll-margin-top: 5rem;
+  }
+  .reyes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .reyes-item {
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-top: 4px solid #e11d2e;
+    padding: 1rem 1.1rem;
+    background: #fff;
+  }
+  .reyes-item h3 {
+    margin: 0 0 0.4rem;
+  }
+  .reyes-who {
+    font-size: 0.95rem;
+  }
+  .reyes-cover {
+    margin-top: 2rem;
+  }
+  @media (min-width: 820px) {
+    .reyes-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
