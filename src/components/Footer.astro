@@ -1,4 +1,5 @@
 ---
+import SocialLinks from './SocialLinks.astro';
 import { amazonDisclosure, clusters, legalNav, site } from '../config/site';
 ---
 
@@ -27,6 +28,7 @@ import { amazonDisclosure, clusters, legalNav, site } from '../config/site';
         <span class="brand-name">RUTA <span class="brand-amp">Y</span> GARAJE</span>
       </a>
       <p class="footer-tagline">{site.tagline}.</p>
+      <SocialLinks />
       <p class="footer-disclosure">{amazonDisclosure}</p>
       <p class="footer-note">
         Los precios y la disponibilidad en Amazon.es cambian. Aquí no publicamos precios exactos ni

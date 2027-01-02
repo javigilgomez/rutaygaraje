@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { site } from '../config/site';
+import { socialUrls } from '../config/social';
 
 interface Props {
   title: string;
@@ -31,6 +32,7 @@ const websiteLd = {
     '@type': 'Organization',
     name: site.name,
     url: site.url,
+    sameAs: socialUrls,
   },
 };
 ---
