@@ -2,16 +2,20 @@
   <clipPath id="r"><rect width="400" height="400" rx="72"/></clipPath>
   <g clip-path="url(#r)">
   <rect width="400" height="400" fill="#0F1115"/>
-  <path d="M58 250 V146 Q58 112 94 108 L236 100 Q262 99 276 120 L312 176 L334 184 Q350 190 350 208 V250 Q350 264 336 264 H72 Q58 264 58 250 Z" fill="#FFFFFF"/>
-  <path d="M84 142 Q86 128 100 127 L176 122 V172 H84 Z" fill="#1D4ED8"/>
-  <path d="M192 121 L232 119 Q248 119 256 131 L282 172 H192 Z" fill="#1D4ED8"/>
-  <rect x="58" y="204" width="292" height="18" fill="#DC2626"/>
-  <circle cx="120" cy="266" r="33" fill="#FFFFFF"/>
-  <circle cx="120" cy="266" r="22" fill="#0F1115"/>
-  <circle cx="120" cy="266" r="9" fill="#DC2626"/>
-  <circle cx="290" cy="266" r="33" fill="#FFFFFF"/>
-  <circle cx="290" cy="266" r="22" fill="#0F1115"/>
-  <circle cx="290" cy="266" r="9" fill="#DC2626"/>
-  <path d="M92 322 H308" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="48 28"/>
+  <path d="M92 112 L262 84 L292 122 L84 140 Z" fill="#F6E7CF" stroke="#0F1115" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M100 128 L258 102 L262 112 L102 138 Z" fill="#1D4ED8"/>
+  <path d="M56 246 V160 Q56 138 78 134 L262 124 Q292 124 306 146 L330 184 Q346 196 346 216 V246 Q346 258 334 258 H68 Q56 258 56 246 Z" fill="#F6E7CF"/>
+  <path d="M56 196 H346 V246 Q346 258 334 258 H68 Q56 258 56 246 Z" fill="#DC2626"/>
+  <rect x="80" y="146" width="70" height="40" rx="7" fill="#1D4ED8"/>
+  <rect x="162" y="142" width="70" height="40" rx="7" fill="#1D4ED8"/>
+  <path d="M246 138 H266 Q280 138 288 150 L310 184 H246 Z" fill="#1D4ED8"/>
+  <circle cx="330" cy="214" r="11" fill="#FDE68A" stroke="#F6E7CF" stroke-width="4"/>
+  <circle cx="118" cy="260" r="32" fill="#F6E7CF"/>
+  <circle cx="118" cy="260" r="20" fill="#0F1115"/>
+  <circle cx="118" cy="260" r="8" fill="#F6E7CF"/>
+  <circle cx="290" cy="260" r="32" fill="#F6E7CF"/>
+  <circle cx="290" cy="260" r="20" fill="#0F1115"/>
+  <circle cx="290" cy="260" r="8" fill="#F6E7CF"/>
+  <path d="M96 318 H304" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="46 28"/>
   </g>
 </svg>
