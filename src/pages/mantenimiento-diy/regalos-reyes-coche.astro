@@ -17,42 +17,54 @@ const crumbs = [
   { href: pathname, label: 'Regalos de Reyes' },
 ];
 
-type Gift = { name: string; asin: string; why: string; who: string };
+type Gift = { name: string; asin: string; why: string; who: string; img: string; alt: string };
 
 const under30: Gift[] = [
   {
     name: 'APPS2Car soporte magnético para móvil',
     asin: 'B077GSJTJ3',
+    img: 'soporte-movil',
+    alt: 'Dibujo de un móvil sujeto a un soporte magnético de salpicadero',
     why: 'Soporte magnético para el salpicadero, orientable 360°. Deja el móvil a la vista para el navegador sin sujetarlo en la mano.',
     who: 'Para quien usa el móvil como GPS y lo lleva apoyado en el hueco del salpicadero.',
   },
   {
     name: 'Pack de 2 chalecos reflectantes EN ISO 20471',
     asin: 'B0DDJH4C68',
+    img: 'chalecos',
+    alt: 'Dibujo de dos chalecos reflectantes amarillos con bandas grises',
     why: 'Dos chalecos homologados con su funda. Conviene llevar uno por ocupante habitual y tenerlos al alcance desde el asiento.',
     who: 'Para quien viaja acompañado y solo lleva un chaleco, o ninguno.',
   },
   {
     name: 'Motorkit botiquín de primeros auxilios para coche',
     asin: 'B0H2VRX5G3',
+    img: 'botiquin',
+    alt: 'Dibujo de un botiquín rojo con asa y cruz blanca',
     why: 'Botiquín con varios compartimentos que incluye manta térmica. Se guarda en el maletero y no estorba.',
     who: 'Para quien hace viajes largos o lleva niños en el coche.',
   },
   {
     name: 'Lámpara LED de 800 lúmenes con base magnética',
     asin: 'B0DHCR1TCB',
+    img: 'lampara-led',
+    alt: 'Dibujo de una lámpara LED de trabajo inclinada sobre su base magnética',
     why: 'Lámpara de trabajo orientable que se pega con imán al capó o a la carrocería. Libera las manos al revisar el motor o cambiar una rueda de noche.',
     who: 'Para quien hace el mantenimiento en el garaje o aparca en sitios sin luz.',
   },
   {
     name: 'Aspirador de mano sin cable para coche',
     asin: 'B0FX2LWZ23',
+    img: 'aspirador-mano',
+    alt: 'Dibujo de un aspirador de mano sin cable con boquilla estrecha',
     why: 'Aspirador recargable con filtro HEPA lavable para migas, arena y pelo de mascota en asientos y alfombrillas.',
     who: 'Para quien lleva a los niños al colegio o al perro en el maletero.',
   },
   {
     name: 'ENDARK manómetro digital de presión de neumáticos',
     asin: 'B0755V8JY2',
+    img: 'manometro',
+    alt: 'Dibujo de un manómetro digital de presión de neumáticos con pantalla',
     why: 'Manómetro digital de bolsillo para comprobar la presión en frío. Con las heladas de enero la presión baja y se nota en el consumo.',
     who: 'Para quien revisa el coche antes de salir de viaje.',
   },
@@ -62,18 +74,24 @@ const under50: Gift[] = [
   {
     name: 'Help Flash IoT+ baliza V16 conectada',
     asin: 'B0FJ26W38W',
+    img: 'baliza-v16',
+    alt: 'Dibujo de una baliza V16 amarilla encendida sobre su base',
     why: 'Baliza V16 conectada a DGT 3.0, la única válida para preseñalizar una avería desde el 1 de enero de 2026. Lleva funda de neopreno.',
     who: 'Para quien todavía lleva triángulos o una V16 antigua sin conexión.',
   },
   {
     name: 'SNOWGO cadenas textiles para nieve, juego de 2',
     asin: 'B0CSDXVKB4',
+    img: 'cadenas-textiles',
+    alt: 'Dibujo de una rueda cubierta con fundas textiles para nieve',
     why: 'Fundas textiles homologadas según la norma 16662-1, más fáciles de colocar que las cadenas metálicas. Hay que elegir la talla según el neumático.',
     who: 'Para quien sube a la sierra o viaja a zonas de nieve en invierno.',
   },
   {
     name: 'Xiaomi Portable Air Compressor 2',
     asin: 'B0CBBP8BQX',
+    img: 'compresor-portatil',
+    alt: 'Dibujo de un compresor de aire portátil a batería con pantalla y manguera',
     why: 'Compresor a batería con pantalla y parada automática al llegar a la presión elegida. Sirve para coche, moto y bici.',
     who: 'Para quien se encuentra las ruedas bajas en invierno y no quiere depender de la gasolinera.',
   },
@@ -83,12 +101,16 @@ const from50: Gift[] = [
   {
     name: 'MICHELIN 9519 compresor de aire programable 12V',
     asin: 'B00KMZZJWC',
+    img: 'compresor-12v',
+    alt: 'Dibujo de un compresor de aire de 12V con manómetro, asa y manguera',
     why: 'Compresor que se enchufa a la toma de 12V y permite programar la presión. Pensado para quien prefiere no depender de una batería interna.',
     who: 'Para quien hace muchos kilómetros o viaja con remolque o caravana.',
   },
   {
     name: 'CTEK CT5 Start/Stop cargador y mantenedor 12V',
     asin: 'B014URJ77U',
+    img: 'cargador-bateria',
+    alt: 'Dibujo de un cargador mantenedor de batería de 12V con pinzas roja y negra',
     why: 'Cargador de mantenimiento para baterías de 12V, incluidas las de coches con Start/Stop. Mantiene la carga si el coche pasa semanas parado.',
     who: 'Para quien tiene un segundo coche, una moto o un clásico que duerme en el garaje.',
   },
@@ -117,7 +139,7 @@ const faq = [
   type="article"
   published="2027-01-02"
   modified="2027-01-02"
-  image="/images/hero-ruta.jpg"
+  image="/images/reyes/hero-reyes.jpg"
   jsonLd={[articleLd({ title, description, pathname, published: '2027-01-02', modified: '2027-01-02' }), breadcrumbLd(crumbs), faqLd(faq)]}
 >
   <article class="guide-article reyes">
@@ -126,6 +148,22 @@ const faq = [
       <p class="kicker">Regalos de Reyes · Última hora</p>
       <h1>Regalos de Reyes para amantes del coche</h1>
     </header>
+
+    <figure class="guide-cover reyes-hero">
+      <picture>
+        <source srcset="/images/reyes/hero-reyes.webp" type="image/webp" />
+        <img
+          src="/images/reyes/hero-reyes.jpg"
+          alt="Maletero abierto de un coche en una carretera de invierno con escarcha, con un regalo envuelto con lazo rojo, un chaleco reflectante, un compresor y una manta"
+          width="1280"
+          height="720"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>Antes de un viaje de invierno conviene revisar presión, chaleco y baliza.</figcaption>
+    </figure>
 
     <section class="workshop reyes-lead" id="eleccion-rapida">
       <p class="block-label">Si solo regalas una cosa</p>
@@ -164,10 +202,19 @@ const faq = [
       </p>
 
       <section class="reyes-group" id="menos-de-30">
-        <h2>Menos de 30 €</h2>
+        <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />Menos de 30 €</h2>
         <ul class="reyes-list">
           {under30.map((g) => (
             <li class="reyes-item">
+              <img
+                class="reyes-dibujo"
+                src={'/images/reyes/' + g.img + '.webp'}
+                alt={g.alt}
+                width="600"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              />
               <h3><a href={amazonProductUrl(g.asin)} rel={amazonRel} target={amazonTarget}>{g.name}</a></h3>
               <p>{g.why}</p>
               <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
@@ -178,10 +225,19 @@ const faq = [
       </section>
 
       <section class="reyes-group" id="menos-de-50">
-        <h2>Menos de 50 €</h2>
+        <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />Menos de 50 €</h2>
         <ul class="reyes-list">
           {under50.map((g) => (
             <li class="reyes-item">
+              <img
+                class="reyes-dibujo"
+                src={'/images/reyes/' + g.img + '.webp'}
+                alt={g.alt}
+                width="600"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              />
               <h3><a href={amazonProductUrl(g.asin)} rel={amazonRel} target={amazonTarget}>{g.name}</a></h3>
               <p>{g.why}</p>
               <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
@@ -197,10 +253,19 @@ const faq = [
       </section>
 
       <section class="reyes-group" id="de-50-a-150">
-        <h2>De 50 a 150 €</h2>
+        <h2 class="reyes-h2"><img class="reyes-badge" src="/images/reyes/badge-regalo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />De 50 a 150 €</h2>
         <ul class="reyes-list">
           {from50.map((g) => (
             <li class="reyes-item">
+              <img
+                class="reyes-dibujo"
+                src={'/images/reyes/' + g.img + '.webp'}
+                alt={g.alt}
+                width="600"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              />
               <h3><a href={amazonProductUrl(g.asin)} rel={amazonRel} target={amazonTarget}>{g.name}</a></h3>
               <p>{g.why}</p>
               <p class="reyes-who"><strong>Para quién:</strong> {g.who}</p>
@@ -215,15 +280,6 @@ const faq = [
         </p>
       </section>
 
-      <figure class="guide-cover reyes-cover">
-        <img
-          src="/images/hero-ruta.jpg"
-          alt="Turismo europeo detenido en un puerto de montaña español al atardecer"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>Antes de un viaje de invierno conviene revisar presión, chaleco y baliza.</figcaption>
-      </figure>
 
       <DiscardedBlock title="Qué evitar al regalar para el coche">
         <ul>
@@ -295,5 +351,31 @@ const faq = [
     .reyes-list {
       grid-template-columns: 1fr 1fr;
     }
+  }
+  .reyes-hero {
+    margin: 0.6rem 0 1.2rem;
+  }
+  .reyes-hero picture {
+    display: block;
+  }
+  .reyes-h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .reyes-badge {
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .reyes-dibujo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid rgba(15, 17, 21, 0.08);
+    margin: 0 0 0.8rem;
+    background: #f6e7cf;
   }
 </style>
